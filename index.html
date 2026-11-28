@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+                    <meta charset="utf-8">
+                    <meta name="viewport" content="width=device-width,initial-scale=1">
+                    <title>Sunshine T Academy | منصة تدريب الشبكات</title>
+                    <link rel="preconnect" href="https://fonts.googleapis.com">
+                    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+                                        rel="stylesheet">
+                    <style>
+                                        :root {
+                                                            --bg: #0d0a1f;
+                                                            --bg2: #171233;
+                                                            --sur: #1e1840;
+                                                            --sur2: #272052;
+                                                            --sun: #ffb020;
+                                                            --orange: #ff7a1a;
+                                                            --coral: #ff5470;
+                                                            --violet: #a78bfa;
+                                                            --mint: #2dd4bf;
+                                                            --sky: #38bdf8;
+                                                            --ok: #34d399;
+                                                            --bad: #fb7185;
+                                                            --warn: #fbbf24;
+                                                            --ink: #f7f3ff;
+                                                            --mut: #b9aee6;
+                                                            --line: rgba(167, 139, 250, .25);
+                                                            --r: 20px
+                                        }
+
+                                        * {
+                                                            box-sizing: border-box;
+                                                            margin: 0;
+                                                            padding: 0
+                                        }
+
+                                        body {
+                                                            font-family: Tajawal, sans-serif;
+                                                            background: radial-gradient(900px 600px at 85% -10%, #ff7a1a30, transparent 60%), radial-gradient(800px 600px at 8% 110%, #a78bfa25, transparent 60%), linear-gradient(160deg, var(--bg), var(--bg2) 55%, #1b1240);
+                                                            color: var(--ink);
+                                                            min-height: 100vh
+                                        }
+
+                                        body:after {
+                                                            content: "";
+                                                            position: fixed;
+                                                            inset: 0;
+                                                            pointer-events: none;
+                                                            opacity: .22;
+                                                            background-image: radial-gradient(#fff 1px, transparent 1.5px);
+                                                            background-size: 34px 34px;
+                                                            z-index: -1
+                                        }
+
+                                        header {
+                                                            position: sticky;
+                                                            top: 0;
+                                                            z-index: 20;
+                                                            background: #100c26dc;
+                                                            backdrop-filter: blur(14px);
+                                                            border-bottom: 1px solid #ffb02035;
+                                                            padding: 10px 22px;
+                                                            display: flex;
+                                                            align-items: center;
+                                                            gap: 12px
+                                        }
+
+                                        .brand {
+                                                            display: flex;
+                                                            align-items: center;
+                                                            gap: 10px
+                                        }
+
+                                        .sun {
+                                                            font-size: 2rem;
+                                                            filter: drop-shadow(0 0 12px #ffb02080)
+                                        }
+
+                                        .brand b {
+                                                            font: 800 1.15rem "Baloo Bhaijaan 2";
+                                                            background: linear-gradient(90deg, var(--sun), var(--coral));
+                                                            color: transparent;
+                                                            background-clip: text
+                                        }
+
+                                        .brand small {
+                                                            display: block;
+                                                            color: var(--mut);
+                                                            font-size: .75rem
+                                        }
+
+                                        .actions {
+                                                            margin-right: auto;
+                                                            display: flex;
+                                                            gap: 8px;
+                                                            align-items: center
+                                        }
+
+                                        .chip {
+                                                            background: var(--sur2);
+                                                            border: 1px solid var(--line);
+                                                            border-radius: 30px;
+                                                            padding: 7px 13px;
+                                                            font-weight: 700
+                                        }
+
+                                        .iconbtn {
+                                                            border: 1px solid var(--line);
+                                                            background: var(--sur2);
+                                                            color: var(--ink);
+                                                            border-radius: 12px;
+                                                            padding: 9px 12px;
+                                                            cursor: pointer
+                                        }
+
+                                        main {
+                                                            max-width: 1180px;
+                                                            margin: auto;
+                                                            padding: 28px 18px 60px
+                                        }
+
+                                        .screen {
+                                                            display: none;
+                                                            animation: up .35s ease
+                                        }
+
+                                        .screen.on {
+                                                            display: block
+                                        }
+
+                                        @keyframes up {
+                                                            from {
+                                                                                opacity: 0;
+                                                                                transform: translateY(12px)
+                                                            }
+
+                                                            to {
+                                                                                opacity: 1;
+                                                                                transform: none
+                                                            }
+                                        }
+
+                                        .card {
+                                                            background: linear-gradient(165deg, var(--sur), var(--sur2));
+                                                            border: 1px solid var(--line);
+                                                            border-radius: var(--r);
+                                                            box-shadow: 0 18px 50px #05021470
+                                        }
+
+                                        .btn {
+                                                            border: 0;
+                                                            border-radius: 13px;
+                                                            padding: 12px 22px;
+                                                            font: 800 1rem Tajawal;
+                                                            cursor: pointer;
+                                                            transition: .18s
+                                        }
+
+                                        .btn:hover {
+                                                            transform: translateY(-2px)
+                                        }
+
+                                        .primary {
+                                                            background: linear-gradient(135deg, var(--sun), var(--orange));
+                                                            color: #2a1500
+                                        }
+
+                                        .ghost {
+                                                            background: transparent;
+                                                            border: 1px solid var(--line);
+                                                            color: var(--ink)
+                                        }
+
+                                        .mint {
+                                                            background: linear-gradient(135deg, var(--mint), #0ea5a0);
+                                                            color: #032726
+                                        }
+
+                                        .hero {
+                                                            max-width: 680px;
+                                                            margin: 5vh auto;
+                                                            text-align: center
+                                        }
+
+                                        .hero .sun {
+                                                            font-size: 5rem
+                                        }
+
+                                        .hero h1 {
+                                                            font: 800 clamp(1.8rem, 4vw, 2.7rem) "Baloo Bhaijaan 2";
+                                                            margin: 8px 0
+                                        }
+
+                                        .hero h1 em {
+                                                            font-style: normal;
+                                                            color: var(--sun)
+                                        }
+
+                                        .hero p {
+                                                            color: var(--mut);
+                                                            line-height: 1.8;
+                                                            margin-bottom: 22px
+                                        }
+
+                                        .formcard {
+                                                            padding: 26px;
+                                                            text-align: right
+                                        }
+
+                                        .field {
+                                                            margin-bottom: 16px
+                                        }
+
+                                        .field label {
+                                                            display: block;
+                                                            font-weight: 800;
+                                                            margin-bottom: 7px
+                                        }
+
+                                        .field input {
+                                                            width: 100%;
+                                                            padding: 13px 15px;
+                                                            background: #151030;
+                                                            color: var(--ink);
+                                                            border: 1px solid var(--line);
+                                                            border-radius: 12px;
+                                                            font: 600 1rem Tajawal
+                                        }
+
+                                        .note {
+                                                            padding: 12px;
+                                                            background: #2dd4bf15;
+                                                            border: 1px solid #2dd4bf50;
+                                                            color: var(--mint);
+                                                            border-radius: 12px;
+                                                            font-size: .9rem;
+                                                            margin-bottom: 16px
+                                        }
+
+                                        .head {
+                                                            padding: 23px 26px;
+                                                            display: flex;
+                                                            align-items: center;
+                                                            gap: 18px;
+                                                            margin-bottom: 24px;
+                                                            flex-wrap: wrap
+                                        }
+
+                                        .head h2 {
+                                                            font: 800 1.55rem "Baloo Bhaijaan 2"
+                                        }
+
+                                        .head p {
+                                                            color: var(--mut);
+                                                            margin-top: 4px
+                                        }
+
+                                        .progress {
+                                                            margin-right: auto;
+                                                            text-align: center;
+                                                            min-width: 95px
+                                        }
+
+                                        .progress strong {
+                                                            font: 800 1.5rem "Baloo Bhaijaan 2";
+                                                            color: var(--sun);
+                                                            display: block
+                                        }
+
+                                        .progress small {
+                                                            color: var(--mut)
+                                        }
+
+                                        .phase {
+                                                            margin: 25px 0 12px;
+                                                            display: flex;
+                                                            align-items: center;
+                                                            gap: 12px
+                                        }
+
+                                        .phase span {
+                                                            background: var(--sun);
+                                                            color: #251300;
+                                                            padding: 6px 15px;
+                                                            border-radius: 30px;
+                                                            font-weight: 800
+                                        }
+
+                                        .phase i {
+                                                            height: 1px;
+                                                            background: var(--line);
+                                                            flex: 1
+                                        }
+
+                                        .grid {
+                                                            display: grid;
+                                                            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+                                                            gap: 14px
+                                        }
+
+                                        .lesson {
+                                                            padding: 18px;
+                                                            cursor: pointer;
+                                                            transition: .2s;
+                                                            position: relative;
+                                                            overflow: hidden
+                                        }
+
+                                        .lesson:hover {
+                                                            transform: translateY(-4px);
+                                                            border-color: var(--sun)
+                                        }
+
+                                        .lesson .num {
+                                                            position: absolute;
+                                                            left: 15px;
+                                                            top: 10px;
+                                                            color: #ffffff30;
+                                                            font: 800 1.5rem "Baloo Bhaijaan 2"
+                                        }
+
+                                        .lesson .ic {
+                                                            font-size: 2rem;
+                                                            margin-bottom: 8px
+                                        }
+
+                                        .lesson h3 {
+                                                            font: 800 1.08rem "Baloo Bhaijaan 2";
+                                                            margin-bottom: 4px
+                                        }
+
+                                        .lesson p {
+                                                            color: var(--mut);
+                                                            font-size: .85rem;
+                                                            min-height: 35px
+                                        }
+
+                                        .foot {
+                                                            display: flex;
+                                                            justify-content: space-between;
+                                                            align-items: center;
+                                                            margin-top: 14px;
+                                                            gap: 6px;
+                                                            font-size: .78rem
+                                        }
+
+                                        .badge {
+                                                            padding: 4px 9px;
+                                                            border-radius: 30px;
+                                                            background: #b9aee622;
+                                                            color: var(--mut);
+                                                            font-weight: 800
+                                        }
+
+                                        .badge.done {
+                                                            background: #34d39922;
+                                                            color: var(--ok)
+                                        }
+
+                                        .badge.mid {
+                                                            background: #fbbf2422;
+                                                            color: var(--warn)
+                                        }
+
+                                        .quiztop {
+                                                            display: flex;
+                                                            align-items: center;
+                                                            gap: 12px;
+                                                            flex-wrap: wrap;
+                                                            margin-bottom: 14px
+                                        }
+
+                                        .quiztop h2 {
+                                                            font: 800 1.25rem "Baloo Bhaijaan 2"
+                                        }
+
+                                        .quiztop .meta {
+                                                            margin-right: auto;
+                                                            display: flex;
+                                                            gap: 8px;
+                                                            flex-wrap: wrap
+                                        }
+
+                                        .pill {
+                                                            background: var(--sur2);
+                                                            border: 1px solid var(--line);
+                                                            border-radius: 30px;
+                                                            padding: 6px 12px;
+                                                            font-weight: 800
+                                        }
+
+                                        .pill b {
+                                                            color: var(--sun)
+                                        }
+
+                                        .bar {
+                                                            height: 10px;
+                                                            background: #120e2c;
+                                                            border: 1px solid var(--line);
+                                                            border-radius: 20px;
+                                                            overflow: hidden;
+                                                            margin-bottom: 18px
+                                        }
+
+                                        .bar i {
+                                                            display: block;
+                                                            height: 100%;
+                                                            background: linear-gradient(90deg, var(--sun), var(--coral), var(--violet));
+                                                            width: 0;
+                                                            transition: .3s
+                                        }
+
+                                        .qcard {
+                                                            padding: 26px
+                                        }
+
+                                        .qtag {
+                                                            display: inline-block;
+                                                            padding: 5px 12px;
+                                                            border-radius: 20px;
+                                                            background: #ffb02020;
+                                                            color: var(--sun);
+                                                            font-weight: 800;
+                                                            font-size: .82rem;
+                                                            margin-bottom: 12px
+                                        }
+
+                                        .qtext {
+                                                            font-size: 1.25rem;
+                                                            font-weight: 800;
+                                                            line-height: 1.8
+                                        }
+
+                                        .opts {
+                                                            display: grid;
+                                                            gap: 10px;
+                                                            margin-top: 18px
+                                        }
+
+                                        .opt {
+                                                            display: flex;
+                                                            gap: 12px;
+                                                            align-items: center;
+                                                            text-align: right;
+                                                            background: #171236;
+                                                            border: 1px solid var(--line);
+                                                            color: var(--ink);
+                                                            padding: 13px 15px;
+                                                            border-radius: 14px;
+                                                            font: 700 1rem Tajawal;
+                                                            cursor: pointer
+                                        }
+
+                                        .opt:hover {
+                                                            border-color: var(--violet)
+                                        }
+
+                                        .opt.sel {
+                                                            border: 2px solid var(--sun);
+                                                            background: #ffb02015
+                                        }
+
+                                        .ltr {
+                                                            width: 32px;
+                                                            height: 32px;
+                                                            flex: none;
+                                                            border-radius: 10px;
+                                                            background: #a78bfa22;
+                                                            color: var(--violet);
+                                                            display: grid;
+                                                            place-items: center;
+                                                            font-weight: 800
+                                        }
+
+                                        .opt.sel .ltr {
+                                                            background: var(--sun);
+                                                            color: #241300
+                                        }
+
+                                        .nav {
+                                                            display: flex;
+                                                            align-items: center;
+                                                            gap: 10px;
+                                                            margin-top: 20px;
+                                                            flex-wrap: wrap
+                                        }
+
+                                        .hint {
+                                                            color: var(--mut);
+                                                            font-size: .85rem
+                                        }
+
+                                        .result {
+                                                            text-align: center;
+                                                            padding: 28px
+                                        }
+
+                                        .score {
+                                                            font: 800 3rem "Baloo Bhaijaan 2";
+                                                            color: var(--sun)
+                                        }
+
+                                        .result h2 {
+                                                            font: 800 1.6rem "Baloo Bhaijaan 2"
+                                        }
+
+                                        .stats {
+                                                            display: flex;
+                                                            gap: 10px;
+                                                            justify-content: center;
+                                                            flex-wrap: wrap;
+                                                            margin: 16px
+                                        }
+
+                                        .stat {
+                                                            padding: 9px 16px;
+                                                            border-radius: 12px;
+                                                            background: #171236;
+                                                            font-weight: 800
+                                        }
+
+                                        .review {
+                                                            margin-top: 26px
+                                        }
+
+                                        .review h3 {
+                                                            font: 800 1.35rem "Baloo Bhaijaan 2";
+                                                            margin-bottom: 12px
+                                        }
+
+                                        .rev {
+                                                            padding: 17px;
+                                                            margin-bottom: 10px;
+                                                            border-right: 4px solid var(--ok)
+                                        }
+
+                                        .rev.wrong {
+                                                            border-color: var(--bad)
+                                        }
+
+                                        .rev .why {
+                                                            color: #cfeafd;
+                                                            background: #38bdf815;
+                                                            border: 1px solid #38bdf840;
+                                                            border-radius: 10px;
+                                                            padding: 10px;
+                                                            margin-top: 10px;
+                                                            line-height: 1.7
+                                        }
+
+                                        .correct {
+                                                            color: var(--ok);
+                                                            font-weight: 800
+                                        }
+
+                                        .wrongtxt {
+                                                            color: var(--bad);
+                                                            font-weight: 800
+                                        }
+
+                                        @media(max-width:650px) {
+                                                            header {
+                                                                                padding: 9px 12px
+                                                            }
+
+                                                            .brand small {
+                                                                                display: none
+                                                            }
+
+                                                            .chip {
+                                                                                display: none
+                                                            }
+
+                                                            main {
+                                                                                padding: 18px 12px
+                                                            }
+
+                                                            .head {
+                                                                                padding: 18px
+                                                            }
+
+                                                            .qcard {
+                                                                                padding: 18px
+                                                            }
+
+                                                            .qtext {
+                                                                                font-size: 1.08rem
+                                                            }
+
+                                                            .progress {
+                                                                                margin-right: 0
+                                                            }
+                                        }
+
+                                        @media print {
+
+                                                            header,
+                                                            .nav,
+                                                            .actions {
+                                                                                display: none !important
+                                                            }
+
+                                                            body {
+                                                                                background: white;
+                                                                                color: #111
+                                                            }
+
+                                                            .card {
+                                                                                background: white;
+                                                                                color: #111;
+                                                                                box-shadow: none;
+                                                                                border: 1px solid #ccc
+                                                            }
+
+                                                            .screen {
+                                                                                display: none !important
+                                                            }
+
+                                                            #result {
+                                                                                display: block !important
+                                                            }
+
+                                                            .rev {
+                                                                                break-inside: avoid
+                                                            }
+                                        }
+                    </style>
+</head>
+
+<body>
+                    <header>
+                                        <div class="brand"><span class="sun">☀️</span>
+                                                            <div><b>Sunshine T Academy</b><small>منصة التدريب العملي —
+                                                                                                    Networking
+                                                                                                    Track</small></div>
+                                        </div>
+                                        <div class="actions"><span class="chip" id="studentChip" hidden></span><button
+                                                                                class="iconbtn" id="homeBtn"
+                                                                                hidden>🏠</button></div>
+                    </header>
+                    <main>
+                                        <section class="screen on" id="register">
+                                                            <div class="hero">
+                                                                                <div class="sun">🌐</div>
+                                                                                <h1>أهلاً بيك في <em>تحدّي الشبكات</em>
+                                                                                </h1>
+                                                                                <p>رحلة تدريبية عبر منهج Networking من
+                                                                                                    المحاضرة 1 إلى 22.
+                                                                                                    اختار المحاضرة،
+                                                                                                    اختبر فهمك، وشوف
+                                                                                                    نتيجتك وتفسير كل
+                                                                                                    إجابة.</p>
+                                                                                <div class="card formcard">
+                                                                                                    <div class="field"><label>👤 اسم
+                                                                                                                                            الطالب</label><input
+                                                                                                                                            id="name"
+                                                                                                                                            maxlength="50"
+                                                                                                                                            placeholder="اكتب اسمك">
+                                                                                                    </div>
+                                                                                                    <div class="field"><label>🎂
+                                                                                                                                            العمر</label><input
+                                                                                                                                            id="age"
+                                                                                                                                            type="number"
+                                                                                                                                            min="6"
+                                                                                                                                            max="99"
+                                                                                                                                            placeholder="مثال: 15">
+                                                                                                    </div>
+                                                                                                    <div class="note">☀️ يتم
+                                                                                                                        حفظ
+                                                                                                                        تقدمك
+                                                                                                                        محلياً
+                                                                                                                        على
+                                                                                                                        نفس
+                                                                                                                        الجهاز
+                                                                                                                        والمتصفح.
+                                                                                                                        لا
+                                                                                                                        يتم
+                                                                                                                        إرسال
+                                                                                                                        بياناتك
+                                                                                                                        إلى
+                                                                                                                        خادم.
+                                                                                                    </div><button class="btn primary"
+                                                                                                                        id="start"
+                                                                                                                        style="width:100%">🚀
+                                                                                                                        ابدأ
+                                                                                                                        التدريب</button>
+                                                                                </div>
+                                                                                <p
+                                                                                                    style="margin-top:15px;color:var(--mut)">
+                                                                                                    22 محاضرة • 15
+                                                                                                    سؤالاً لكل محاضرة •
+                                                                                                    تصحيح وتفسير •
+                                                                                                    متابعة التقدم</p>
+                                                            </div>
+                                        </section>
+                                        <section class="screen" id="home">
+                                                            <div class="card head">
+                                                                                <div>
+                                                                                                    <h2 id="welcome">لوحة
+                                                                                                                        التدريب
+                                                                                                                        🗺️
+                                                                                                    </h2>
+                                                                                                    <p>اختار محاضرة وابدأ
+                                                                                                                        التحدي.
+                                                                                                                        تقدر
+                                                                                                                        تعيد
+                                                                                                                        أي
+                                                                                                                        اختبار
+                                                                                                                        لتحسين
+                                                                                                                        أفضل
+                                                                                                                        نتيجة.
+                                                                                                    </p>
+                                                                                </div>
+                                                                                <div class="progress"><strong id="done">0
+                                                                                                                        /
+                                                                                                                        22</strong><small>محاضرة
+                                                                                                                        مكتملة</small>
+                                                                                </div>
+                                                            </div>
+                                                            <div id="lessons"></div>
+                                                            <div style="text-align:center;margin-top:25px"><button
+                                                                                                    class="btn ghost"
+                                                                                                    id="change">تغيير
+                                                                                                    الطالب</button>
+                                                            </div>
+                                        </section>
+                                        <section class="screen" id="quiz">
+                                                            <div class="quiztop">
+                                                                                <h2 id="qtitle"></h2>
+                                                                                <div class="meta"><span class="pill">السؤال
+                                                                                                                        <b
+                                                                                                                                            id="qnum">1</b>
+                                                                                                                        /
+                                                                                                                        15</span><span
+                                                                                                                        class="pill">أجبت
+                                                                                                                        <b
+                                                                                                                                            id="answered">0</b></span><button
+                                                                                                                        class="iconbtn"
+                                                                                                                        id="exit">✕</button>
+                                                                                </div>
+                                                            </div>
+                                                            <div class="bar"><i id="fill"></i></div>
+                                                            <div class="card qcard"><span class="qtag" id="tag"></span>
+                                                                                <div class="qtext" id="question"></div>
+                                                                                <div class="opts" id="options"></div>
+                                                                                <div class="nav"><button class="btn primary"
+                                                                                                                        id="next"
+                                                                                                                        disabled>السؤال
+                                                                                                                        التالي
+                                                                                                                        ←</button><span
+                                                                                                                        class="hint">اختار
+                                                                                                                        إجابة
+                                                                                                                        للمتابعة
+                                                                                                                        •
+                                                                                                                        تقدر
+                                                                                                                        تستخدم
+                                                                                                                        الأرقام
+                                                                                                                        1–4</span>
+                                                                                </div>
+                                                            </div>
+                                        </section>
+                                        <section class="screen" id="result">
+                                                            <div class="card result">
+                                                                                <div id="rtitle"></div>
+                                                                                <div class="score" id="score"></div>
+                                                                                <h2 id="grade"></h2>
+                                                                                <div class="stats"><span class="stat"
+                                                                                                                        id="right"></span><span
+                                                                                                                        class="stat"
+                                                                                                                        id="incorrect"></span><span
+                                                                                                                        class="stat"
+                                                                                                                        id="percent"></span>
+                                                                                </div>
+                                                                                <div class="nav"
+                                                                                                    style="justify-content:center">
+                                                                                                    <button class="btn primary"
+                                                                                                                        id="retry">🔄
+                                                                                                                        إعادة
+                                                                                                                        الاختبار</button><button
+                                                                                                                        class="btn mint"
+                                                                                                                        id="nextLesson">المحاضرة
+                                                                                                                        التالية
+                                                                                                                        ←</button><button
+                                                                                                                        class="btn ghost"
+                                                                                                                        id="back">🏠
+                                                                                                                        لوحة
+                                                                                                                        التدريب</button><button
+                                                                                                                        class="btn ghost"
+                                                                                                                        onclick="window.print()">🖨️
+                                                                                                                        طباعة</button>
+                                                                                </div>
+                                                            </div>
+                                                            <div class="review">
+                                                                                <h3>📋 مراجعة الإجابات والتفسير</h3>
+                                                                                <div id="review"></div>
+                                                            </div>
+                                        </section>
+                    </main>
+                    <script>
+                                        const DATA = [{"title": "مقدمة في الشبكات", "icon": "🌐", "phase": "الأساسيات", "questions": [["ما المقصود بشبكة الحاسوب؟", ["مجموعة أجهزة تتبادل البيانات والموارد", "برنامج لتحرير الصور", "نوع من أنظمة التشغيل", "جهاز تخزين فقط"], 0, "الشبكة تربط أجهزة متعددة لتبادل البيانات والخدمات."], ["أي مثال يعبّر عن LAN؟", ["شبكة داخل معمل أو مبنى", "ربط قارات عبر الإنترنت", "شبكة الأقمار الصناعية فقط", "شبكة الهاتف العالمية"], 0, "LAN شبكة محلية ضمن مساحة محدودة."], ["ما المقصود بـ WAN؟", ["شبكة واسعة تربط مواقع متباعدة", "شبكة داخل غرفة", "كابل Ethernet", "عنوان MAC"], 0, "WAN تربط شبكات ومواقع جغرافية متباعدة."], ["في نموذج Client/Server، من يقدم الخدمة؟", ["Server", "Client", "Switch فقط", "الكابل"], 0, "الخادم يقدم خدمة، والعميل يطلبها."], ["أي جهاز يربط شبكات IP مختلفة؟", ["Router", "Mouse", "Keyboard", "Monitor"], 0, "الراوتر يمرر الحزم بين الشبكات."], ["ما فائدة مشاركة الموارد؟", ["إتاحة ملفات وطابعات وخدمات لأكثر من مستخدم", "زيادة حجم الشاشة", "تغيير نظام التشغيل", "إلغاء عناوين IP"], 0, "الشبكات تسهّل مشاركة الموارد والإدارة المركزية."], ["ما الذي يميز شبكة Peer-to-Peer؟", ["يمكن للأجهزة مشاركة الموارد مباشرةً دون خادم مركزي مخصص", "كل الأجهزة تعتمد على خادم واحد", "تعمل دون بروتوكولات", "تستخدم عناوين MAC عامة فقط"], 0, "في Peer-to-Peer يمكن للأجهزة مشاركة الموارد مباشرة."], ["أي بيئة تناسب LAN؟", ["معمل حاسوب داخل مبنى واحد", "ربط قارات متعددة", "شبكة اتصالات دولية", "ربط كابلات بحرية"], 0, "LAN تغطي عادةً مساحة جغرافية محدودة."], ["ما المقصود بعرض النطاق الترددي Bandwidth؟", ["السعة النظرية لنقل البيانات خلال زمن معين", "زمن وصول الحزمة فقط", "عدد أجهزة الشبكة", "عدد عناوين MAC"], 0, "Bandwidth يعبر عن سعة نقل البيانات."], ["أي جهاز يربط عدة أجهزة سلكية ضمن LAN؟", ["Switch", "Router منزلي فقط", "Modem فقط", "Repeater لاسلكي"], 0, "السويتش يربط الأجهزة في الشبكة المحلية."], ["ما فائدة الخادم Server؟", ["تقديم خدمات أو موارد للعملاء", "إرسال إشارات Wi-Fi فقط", "استبدال عناوين IP", "تحديد طول الكابل"], 0, "الخادم يقدم موارد وخدمات للأجهزة العميلة."], ["أي مثال يمثل WAN؟", ["ربط فروع شركة في مدن مختلفة", "ربط حواسيب معمل واحد", "ربط أجهزة داخل غرفة", "ربط حاسوب بطابعة USB"], 0, "WAN تربط مواقع متباعدة جغرافياً."], ["ما المقصود ببروتوكول الاتصال؟", ["قواعد متفق عليها لتبادل البيانات", "نوع من المعالجات", "كابل خاص بالشبكات", "برنامج مضاد فيروسات"], 0, "البروتوكولات تنظم صيغة الاتصال وسلوكه."], ["ما ميزة مشاركة الملفات مركزياً؟", ["تسهيل الوصول المنظم والنسخ الاحتياطي", "إلغاء صلاحيات المستخدمين", "منع الاتصال بين الأجهزة", "إلغاء الحاجة للتخزين"], 0, "المشاركة المركزية تسهل الإدارة والحماية والنسخ الاحتياطي."], ["أي مقياس يصف معدل نقل البيانات الفعلي غالباً؟", ["Throughput", "SSID", "Subnet Mask", "MAC Table"], 0, "Throughput هو معدل البيانات المنقولة فعلياً خلال فترة."]]}, {"title": "نموذجا OSI وTCP/IP", "icon": "🧱", "phase": "الأساسيات", "questions": [["كم طبقة في نموذج OSI؟", ["4", "5", "7", "8"], 2, "يتكون نموذج OSI من سبع طبقات."], ["أي طبقة مسؤولة عن التوجيه المنطقي؟", ["Network", "Physical", "Presentation", "Application"], 0, "طبقة Network تتعامل مع عناوين IP والتوجيه."], ["ما الوحدة الشائعة للبيانات في طبقة النقل؟", ["Segment أو Datagram", "Frame", "Bit", "File"], 0, "TCP يستخدم Segment وUDP يستخدم Datagram."], ["أي طبقة تتعامل مع MAC Address؟", ["Data Link", "Transport", "Session", "Application"], 0, "عناوين MAC تعمل ضمن طبقة ربط البيانات."], ["في TCP/IP، أين توجد بروتوكولات مثل HTTP؟", ["Application", "Internet", "Link", "Physical فقط"], 0, "HTTP بروتوكول من طبقة التطبيق."], ["ما فائدة تقسيم الاتصال إلى طبقات؟", ["تنظيم الوظائف وتسهيل التصميم واستكشاف الأعطال", "زيادة سرعة المعالج", "إلغاء البروتوكولات", "منع استخدام العناوين"], 0, "التقسيم يجعل كل طبقة مسؤولة عن وظائف محددة."], ["أي طبقة في OSI مسؤولة عن الإشارات والوسائط؟", ["Physical", "Network", "Transport", "Application"], 0, "الطبقة الفيزيائية تتعامل مع البتات والإشارات."], ["أي طبقة تتعامل مع عناوين IP؟", ["Network", "Data Link", "Session", "Presentation"], 0, "عنونة IP والتوجيه من وظائف Network."], ["ما وحدة البيانات في طبقة Data Link؟", ["Frame", "Segment", "Bit", "Application Data"], 0, "طبقة ربط البيانات تتعامل مع Frames."], ["ما وحدة البيانات في طبقة Network؟", ["Packet", "Frame", "Bit", "Segment"], 0, "طبقة الشبكة تتعامل مع الحزم Packets."], ["ما وحدة البيانات في طبقة Transport مع TCP؟", ["Segment", "Frame", "Bit", "Signal"], 0, "تسمى وحدة TCP في طبقة النقل Segment."], ["أي طبقة أقرب إلى المستخدم والتطبيقات؟", ["Application", "Physical", "Data Link", "Network"], 0, "طبقة التطبيقات توفر خدمات الشبكة للتطبيقات."], ["أي طبقة تهتم بإنشاء الجلسات وإدارتها؟", ["Session", "Physical", "Network", "Data Link"], 0, "طبقة Session تدير جلسات الاتصال."], ["أي طبقة يمكن أن تتولى تنسيق البيانات وترميزها؟", ["Presentation", "Transport", "Network", "Physical"], 0, "Presentation تهتم بتمثيل البيانات وترميزها."], ["ما فائدة نموذج الطبقات عند حدوث عطل؟", ["تحديد نطاق المشكلة وفحص الوظائف تدريجياً", "زيادة سرعة الإنترنت تلقائياً", "تغيير عنوان MAC", "استبدال بروتوكولات الشبكة"], 0, "تقسيم الوظائف إلى طبقات يسهل عزل سبب المشكلة."]]}, {"title": "Ethernet وMAC وARP", "icon": "🔗", "phase": "الأساسيات", "questions": [["ما وظيفة عنوان MAC؟", ["تمييز واجهة الشبكة على مستوى ربط البيانات", "تحديد موقع الموقع الإلكتروني", "تشفير القرص", "تحديد رقم المنفذ TCP"], 0, "MAC عنوان يستخدم في الاتصال المحلي على طبقة Data Link."], ["ما الحجم المعتاد لعنوان MAC؟", ["32 بت", "48 بت", "64 بايت", "128 بت"], 1, "عنوان MAC التقليدي يتكون من 48 بت."], ["ما الذي يحتويه Ethernet Frame؟", ["بيانات ومعلومات تحكم وعناوين MAC", "اسم المستخدم فقط", "عنوان URL فقط", "ملف النظام"], 0, "الإطار يحمل بيانات الشبكة ومعلومات مثل عناوين المصدر والوجهة."], ["ما وظيفة ARP في IPv4؟", ["معرفة MAC المقابل لعنوان IPv4 داخل الشبكة المحلية", "توزيع عناوين IPv6", "تشفير HTTP", "اختيار مسار الإنترنت"], 0, "ARP يربط عنوان IPv4 بعنوان MAC على الشبكة المحلية."], ["ماذا يحدث غالباً عند عدم وجود ARP cache entry؟", ["يرسل الجهاز ARP Request", "يتوقف كرت الشبكة", "يتغير عنوان IP", "يبدأ DHCP تلقائياً"], 0, "يستعلم الجهاز عن MAC المرتبط بعنوان IP المطلوب."], ["هل MAC Address هو نفسه IP Address؟", ["نعم دائماً", "لا، لكل منهما دور ومستوى مختلف", "MAC يستخدم للإنترنت فقط", "IP ثابت في كرت الشبكة"], 1, "IP للعنونة المنطقية، وMAC للاتصال على وصلة الشبكة."], ["ما طول عنوان MAC التقليدي؟", ["48 بت", "32 بت", "64 بت", "128 بت"], 0, "عنوان MAC الشائع يتكون من 48 بت."], ["أي بروتوكول يربط IPv4 بعنوان MAC محلي؟", ["ARP", "DNS", "DHCP", "HTTP"], 0, "ARP يحل عنوان IPv4 إلى عنوان MAC على الشبكة المحلية."], ["ماذا يتعلم السويتش من عنوان المصدر؟", ["عنوان MAC والمنفذ الذي وصل منه", "عنوان DNS واسم الموقع", "رقم TCP والبرنامج", "قناع الشبكة والبوابة"], 0, "السويتش يبني جدول MAC من الإطارات الواردة."], ["ما عنوان MAC المستخدم في Ethernet Broadcast؟", ["FF:FF:FF:FF:FF:FF", "00:00:00:00:00:00", "127.0.0.1", "255.255.255.255"], 0, "عنوان البث في Ethernet هو FF:FF:FF:FF:FF:FF."], ["ماذا يحدث إذا كان MAC الوجهة معروفاً في جدول السويتش؟", ["يرسل الإطار إلى المنفذ المحدد", "يرسله إلى كل المنافذ دائماً", "يحوله إلى حزمة DNS", "يحذفه تلقائياً"], 0, "يستخدم السويتش جدول MAC لتحديد منفذ الخروج."], ["ما الذي يستخدمه الجهاز لإرسال إطار إلى خارج شبكته؟", ["MAC الخاص بالبوابة الافتراضية", "MAC الخادم البعيد مباشرةً", "MAC خادم DNS دائماً", "عنوان Broadcast فقط"], 0, "الإطار المحلي يوجه إلى MAC البوابة الافتراضية."], ["هل ARP هو البروتوكول المستخدم لحل عناوين IPv6؟", ["لا، يستخدم IPv6 آلية Neighbor Discovery", "نعم في كل الحالات", "يستخدم DNS بدلاً منه", "يستخدم DHCP فقط"], 0, "IPv6 يعتمد على NDP عبر ICMPv6 بدلاً من ARP."], ["لماذا يخزن الجهاز نتائج ARP مؤقتاً؟", ["لتقليل الاستعلامات المتكررة", "لزيادة حجم الحزم", "لتشفير الاتصال", "لتغيير عنوان IP"], 0, "ARP Cache يقلل تكرار عمليات الاستعلام."], ["أي عنوان يتغير عادةً عند انتقال الجهاز إلى شبكة IP أخرى؟", ["عنوان IP", "عنوان MAC بالضرورة", "الرقم التسلسلي للمعالج", "عنوان USB"], 0, "عنوان IP منطقي وقد يتغير حسب الشبكة."]]}, {"title": "عنونة IPv4", "icon": "📍", "phase": "العنونة والتوجيه", "questions": [["كم بت في عنوان IPv4؟", ["16", "32", "48", "128"], 1, "IPv4 يتكون من 32 بت."], ["ما وظيفة Subnet Mask؟", ["تمييز جزء الشبكة عن جزء المضيف", "تشفير الاتصال", "تحديد سرعة الكابل", "تسمية الجهاز"], 0, "قناع الشبكة يحدد أي البتات للشبكة وأيها للمضيف."], ["أي عنوان من التالي خاص Private IPv4؟", ["8.8.8.8", "192.168.1.10", "1.1.1.1", "203.0.113.8"], 1, "النطاق 192.168.0.0/16 من النطاقات الخاصة."], ["ما المقصود بـ Default Gateway؟", ["عنوان الراوتر الذي يرسل إليه الجهاز المرور خارج شبكته", "عنوان DNS دائماً", "عنوان MAC للسيرفر", "اسم الشبكة اللاسلكية"], 0, "البوابة الافتراضية هي المسار للخروج إلى شبكات أخرى."], ["ما وظيفة Network ID؟", ["تحديد الشبكة التي ينتمي إليها العنوان", "تحديد اسم المستخدم", "تحديد التطبيق", "تحديد نوع الكابل"], 0, "Network ID يحدد الشبكة وفق العنوان والقناع."], ["أي صيغة تمثل IPv4 بشكل شائع؟", ["أربع خانات عشرية مفصولة بنقاط", "ثماني مجموعات سداسية عشرية", "اسم نطاق", "رقم منفذ فقط"], 0, "IPv4 يكتب عادة بأربع خانات من 0 إلى 255."], ["ما عدد بتات عنوان IPv4؟", ["32 بت", "48 بت", "64 بت", "128 بت"], 0, "IPv4 يتكون من 32 بت."], ["ما وظيفة Subnet Mask؟", ["تمييز جزء الشبكة عن جزء المضيف", "تحديد رقم منفذ التطبيق", "تشفير الحزم", "تحديد عنوان MAC"], 0, "القناع يحدد بتات الشبكة والمضيف."], ["أي عنوان من الآتي ضمن Private IPv4؟", ["172.20.1.5", "172.40.1.5", "11.0.0.5", "193.1.1.5"], 0, "النطاق الخاص 172 يمتد من 172.16.0.0 إلى 172.31.255.255."], ["ما عنوان الشبكة للعنوان 10.1.2.3/8؟", ["10.0.0.0", "10.1.2.3", "10.255.255.255", "10.1.0.0"], 0, "البادئة /8 تجعل أول Octet هو جزء الشبكة."], ["أي عنوان هو Loopback في IPv4؟", ["127.0.0.1", "169.254.1.1", "192.168.1.1", "224.0.0.1"], 0, "127.0.0.1 عنوان Loopback شائع."], ["ما عنوان Broadcast لشبكة 192.168.2.0/24؟", ["192.168.2.255", "192.168.2.0", "192.168.2.1", "192.168.3.0"], 0, "آخر عنوان في شبكة /24 هو عنوان البث."], ["أي عنوان يمكن أن يكون Default Gateway لشبكة 192.168.5.0/24؟", ["192.168.5.1", "192.168.6.1", "192.168.5.255", "192.168.5.0"], 0, "البوابة تكون عادةً عنوان مضيف داخل الشبكة المحلية."], ["ما المقصود بـOctet في IPv4؟", ["مجموعة من 8 بتات", "مجموعة من 16 بتاً", "عنوان MAC كامل", "رقم منفذ"], 0, "كل جزء عشري من IPv4 يمثل 8 بتات."], ["ماذا يعني تعارض IP؟", ["استخدام أكثر من جهاز العنوان نفسه ضمن الشبكة", "وجود عنوان DNS واحد", "اختلاف سرعات الكابلات", "وجود VLAN متعددة"], 0, "تكرار عنوان IP قد يسبب تعارضاً في الاتصال."]]}, {"title": "Subnetting", "icon": "🧮", "phase": "العنونة والتوجيه", "questions": [["ماذا يعني /24 في CIDR؟", ["24 بت للشبكة", "24 جهازاً", "24 بت للمضيف", "24 شبكة فرعية"], 0, "/24 يعني أن أول 24 بت تمثل جزء الشبكة."], ["كم عدد العناوين الكلي في شبكة /24؟", ["64", "128", "256", "512"], 2, "يتبقى 8 بت للمضيف، أي 2^8 = 256 عنواناً إجمالياً."], ["في شبكة IPv4 تقليدية /24، كم عنوان مضيف قابل للاستخدام؟", ["254", "256", "255", "252"], 0, "عادة يُستثنى عنوان الشبكة وعنوان البث، فيتبقى 254."], ["ما الغرض من Subnetting؟", ["تقسيم شبكة أكبر إلى شبكات منطقية أصغر", "زيادة عدد بتات MAC", "تشفير البيانات", "تغيير TCP إلى UDP"], 0, "التقسيم يساعد في التنظيم وتقليل نطاقات البث وتحسين الإدارة."], ["أي قناع يقابل /26؟", ["255.255.255.0", "255.255.255.192", "255.255.255.128", "255.255.255.224"], 1, "/26 يعني 26 بت واحداً، ويقابله 255.255.255.192."], ["ما الذي يحدده عنوان Broadcast؟", ["إرسال إلى جميع الأجهزة في الشبكة الفرعية", "عنوان الراوتر دائماً", "عنوان DNS", "عنوان MAC"], 0, "عنوان البث يوجّه الحزمة إلى جميع المضيفين في الشبكة الفرعية."], ["كم عنواناً إجمالياً في شبكة /27؟", ["32", "16", "64", "128"], 0, "/27 يترك 5 بتات للمضيف، أي 32 عنواناً."], ["كم مضيفاً قابلاً للاستخدام تقليدياً في /27؟", ["30", "32", "28", "62"], 0, "يُستثنى عنوان الشبكة والبث من 32 عنواناً."], ["ما القناع العشري للبادئة /25؟", ["255.255.255.128", "255.255.255.192", "255.255.255.224", "255.255.255.0"], 0, "/25 يساوي 25 بتاً مفعلاً في القناع."], ["ما حجم الكتلة في /26؟", ["64", "32", "128", "16"], 0, "القناع 192 في آخر Octet يعطي حجم كتلة 64."], ["ما بدايات الشبكات /26 ضمن 192.168.8.0/24؟", ["0 و64 و128 و192", "0 و32 و64 و96", "0 و128 فقط", "0 و16 و32 و48"], 0, "حجم كتلة /26 يساوي 64."], ["كم شبكة /28 تنتج من شبكة /24؟", ["16", "4", "8", "32"], 0, "الانتقال من /24 إلى /28 يستعير 4 بتات، أي 16 شبكة."], ["كم عنوان مضيف صالحاً في /29 تقليدياً؟", ["6", "8", "14", "2"], 0, "/29 يوفر 8 عناوين إجمالاً، منها 6 للمضيفين."], ["ما نتيجة زيادة البادئة من /24 إلى /26؟", ["شبكات أصغر وعدد مضيفين أقل في كل شبكة", "شبكة واحدة أكبر", "زيادة عدد المضيفين بكل شبكة", "إلغاء عنوان Broadcast"], 0, "زيادة طول البادئة تقلل بتات المضيف."], ["لماذا نستخدم VLSM؟", ["لتخصيص أحجام شبكات فرعية مختلفة حسب الحاجة", "لجعل كل الشبكات بالحجم نفسه", "لإلغاء Subnet Mask", "لتحويل IPv4 إلى MAC"], 0, "VLSM يسمح بأقنعة مختلفة لتقليل هدر العناوين."]]}, {"title": "IPv6 Fundamentals", "icon": "6️⃣", "phase": "العنونة والتوجيه", "questions": [["كم بت في عنوان IPv6؟", ["32", "48", "64", "128"], 3, "IPv6 عنوانه 128 بت."], ["بأي نظام يُكتب IPv6 غالباً؟", ["عشري منقوط", "سداسي عشري مفصول بنقطتين", "ثنائي فقط", "ASCII"], 1, "يكتب IPv6 في مجموعات hexadecimal تفصلها نقطتان."], ["ما فائدة :: في اختصار IPv6؟", ["اختصار سلسلة من مجموعات الأصفار", "فصل رقم المنفذ", "تشفير العنوان", "تحديد Gateway"], 0, "يمكن استخدام :: مرة واحدة لاختصار مجموعات أصفار متتالية."], ["هل IPv6 يستخدم Broadcast بالطريقة نفسها في IPv4؟", ["نعم", "لا، يستخدم Multicast بدلاً منه في حالات كثيرة", "يستخدم MAC فقط", "لا يدعم الإرسال الجماعي"], 1, "IPv6 لا يستخدم broadcast؛ ويعتمد على multicast وanycast."], ["ما سبب تطوير IPv6؟", ["توسيع فضاء العناوين وتحسين جوانب من بنية IP", "إلغاء Ethernet", "استبدال DNS", "زيادة سرعة CPU"], 0, "أهم دوافعه نفاد فضاء عناوين IPv4."], ["أي عنوان يمثل Loopback في IPv6؟", ["::1", "::", "FF02::1", "2001::1"], 0, "العنوان ::1 هو loopback في IPv6."], ["ما طول عنوان IPv6؟", ["128 بت", "32 بت", "48 بت", "64 بت"], 0, "IPv6 يستخدم مساحة عناوين بطول 128 بت."], ["كم مجموعة Hex في IPv6 الكامل؟", ["8", "4", "6", "16"], 0, "العنوان يتكون من ثماني مجموعات."], ["ما عنوان IPv6 للـLoopback؟", ["::1", "::", "FF02::1", "FE80::1"], 0, "العنوان ::1 مخصص للـLoopback."], ["ما بادئة Link-local الشائعة؟", ["FE80::/10", "2000::/3", "FC00::/7", "FF00::/8"], 0, "عناوين Link-local تقع ضمن FE80::/10."], ["أي نوع عنوان يبدأ غالباً بـFF00::/8؟", ["Multicast", "Global Unicast", "Loopback", "Link-local"], 0, "بادئة FF00::/8 مخصصة لعناوين Multicast."], ["ما وظيفة :: في اختصار IPv6؟", ["اختصار مجموعة متتالية من المجموعات الصفرية", "استبدال كل أرقام العنوان", "فصل رقم المنفذ", "تحديد عنوان Broadcast"], 0, "يمكن استخدام :: مرة واحدة لاختصار مجموعات أصفار متتالية."], ["أي بروتوكول يدعم اكتشاف الجيران في IPv6؟", ["ICMPv6 Neighbor Discovery", "ARP", "DHCPv4 فقط", "FTP"], 0, "NDP يستخدم رسائل ICMPv6."], ["ما سبب عدم استخدام Broadcast التقليدي في IPv6؟", ["يعتمد IPv6 على Multicast وآليات أخرى بدلاً منه", "لأنه لا يستخدم عناوين", "لأنه لا يدعم Ethernet", "لأنه يعتمد على DNS فقط"], 0, "IPv6 لا يستخدم Broadcast بالطريقة الموجودة في IPv4."], ["أي بادئة تستخدم عادةً لعناوين IPv6 المحلية الفريدة؟", ["FC00::/7", "FE80::/10", "FF00::/8", "::1/128"], 0, "Unique Local Addresses تقع ضمن FC00::/7."]]}, {"title": "أساسيات Switching", "icon": "🔀", "phase": "الشبكات المحلية", "questions": [["ما الوظيفة الأساسية للـSwitch؟", ["تمرير إطارات Ethernet داخل LAN بناءً على MAC", "توزيع أسماء النطاقات", "تشفير الملفات", "تخصيص عناوين عامة"], 0, "السويتش يتعلم عناوين MAC ويمرر الإطارات للمنافذ المناسبة."], ["ما الذي يتعلمه السويتش من الإطارات الواردة؟", ["عنوان MAC المصدر والمنفذ", "عنوان URL", "كلمة المرور", "DNS Server فقط"], 0, "يبني MAC Address Table من عناوين المصدر والمنافذ."], ["ماذا يفعل السويتش عند معرفة منفذ MAC الوجهة؟", ["يرسل الإطار إلى المنفذ المناسب", "يرسله لكل المنافذ دائماً", "يحذفه", "يحوّله إلى IP"], 0, "يستخدم جدول MAC لتوجيه الإطار إلى المنفذ المرتبط بالوجهة."], ["ماذا يحدث غالباً للـUnknown Unicast داخل VLAN؟", ["Flooding إلى المنافذ المناسبة عدا منفذ الدخول", "إسقاطه دائماً", "إرساله للراوتر فقط", "تغيير MAC"], 0, "إذا لم يعرف وجهة MAC، يفلود الإطار داخل نطاق VLAN."], ["هل السويتش التقليدي يفصل Broadcast Domains تلقائياً؟", ["نعم كل منفذ", "لا، VLAN أو جهاز Layer 3 يحقق الفصل", "لا يوجد Broadcast", "كل كابل شبكة منفصل"], 1, "السويتش Layer 2 وحده لا يفصل نطاق البث بين منافذه ضمن VLAN واحدة."], ["ما الأمر الشائع لعرض جدول MAC في Cisco؟", ["show mac address-table", "show ip route", "show vlan ip", "ping mac"], 0, "الأمر يعرض عناوين MAC التي تعلمها السويتش."], ["ما وظيفة السويتش الأساسية؟", ["تمرير إطارات Ethernet داخل الشبكة المحلية", "توزيع أسماء النطاقات", "تشفير صفحات الويب", "تخصيص عناوين IP دائماً"], 0, "السويتش يربط الأجهزة ويمرر الإطارات."], ["على أي أساس يتعلم السويتش MAC Table؟", ["عنوان MAC المصدر للإطار", "عنوان IP الوجهة فقط", "اسم المستخدم", "رقم منفذ HTTP"], 0, "يتعلم السويتش عنوان المصدر والمنفذ الوارد."], ["ما المقصود بـKnown Unicast؟", ["إطار وجهته معروفة في جدول MAC", "إطار موجه لكل الأجهزة", "إطار لا يحتوي على MAC", "طلب DHCP فقط"], 0, "Known Unicast له منفذ وجهة معروف."], ["ما المقصود بـUnknown Unicast؟", ["إطار وجهته غير موجودة في جدول MAC", "إطار Broadcast", "حزمة IPv6 Multicast", "إطار محذوف"], 0, "قد يقوم السويتش بعمل Flooding داخل VLAN عند عدم معرفة الوجهة."], ["هل السويتش Layer 2 يفصل Broadcast Domains تلقائياً؟", ["لا، كل VLAN تمثل نطاق بث منفصلاً", "نعم لكل منفذ تلقائياً", "نعم حسب عنوان DNS", "لا توجد Broadcast Domains في Ethernet"], 0, "VLANs تفصل نطاقات البث."], ["ما الأمر الشائع لعرض MAC Table في Cisco؟", ["show mac address-table", "show ip route", "show ip interface brief", "show running-config فقط"], 0, "الأمر يعرض عناوين MAC والمنافذ المرتبطة بها."], ["ما المقصود بـPort Security؟", ["تقييد عناوين MAC المسموح بها على المنفذ", "تشفير كل بيانات الإنترنت", "تغيير IP للراوتر", "تشغيل DNS"], 0, "Port Security يساعد في التحكم بالأجهزة المتصلة بمنفذ السويتش."], ["أي وضع يجعل منفذ السويتش مخصصاً لجهاز طرفي ضمن VLAN؟", ["Access", "Trunk", "Routed Port", "Loopback"], 0, "Access port يرتبط عادةً بـVLAN واحدة."], ["لماذا قد يظهر MAC واحد على منفذ مختلف بعد نقل الجهاز؟", ["لأن السويتش يتعلم موقعه الجديد من الإطارات الواردة", "لأن عنوان IP أصبح DNS", "لأن VLAN اختفت", "لأن الكابل أصبح لاسلكياً"], 0, "السويتش يحدث جدول MAC عندما يتعلم المصدر على منفذ آخر."]]}, {"title": "VLAN وTrunking", "icon": "🏷️", "phase": "الشبكات المحلية", "questions": [["ما الهدف من VLAN؟", ["تقسيم الشبكة منطقياً إلى نطاقات بث منفصلة", "زيادة طول الكابل", "تشفير MAC", "استبدال IP"], 0, "VLAN تقسم شبكة Layer 2 إلى مجموعات منطقية."], ["ما نوع المنفذ الذي يربط جهاز مستخدم عادةً بـVLAN واحدة؟", ["Access", "Trunk", "Console", "WAN"], 0, "Access port يحمل عادة حركة VLAN واحدة غير موسومة للمستخدم النهائي."], ["ما وظيفة Trunk Port؟", ["تمرير حركة عدة VLANs عبر وصلة واحدة", "منع كل VLANs", "توزيع DHCP فقط", "توصيل لوحة مفاتيح"], 0, "الـTrunk ينقل عدة VLANs بين السويتشات أو إلى جهاز Layer 3."], ["ما معيار الوسم الشائع على وصلات trunk؟", ["802.1Q", "802.11ax", "HTTP/2", "SNMP"], 0, "IEEE 802.1Q يضيف VLAN tag إلى الإطار."], ["هل VLAN وحدها تكفي للتواصل بين شبكات VLAN مختلفة؟", ["نعم دائماً", "لا، نحتاج Routing بين VLANs", "نحتاج DNS فقط", "نحتاج تغيير MAC"], 1, "التواصل بين VLANs يحتاج جهاز Layer 3 أو Router."], ["لماذا نفصل شبكة الضيوف عن شبكة الموظفين؟", ["تقليل الوصول غير الضروري وتحسين العزل", "لزيادة عدد الشاشات", "لإلغاء DHCP", "لتوحيد كلمات المرور"], 0, "العزل يقلل الوصول إلى الموارد الداخلية غير المصرح بها."], ["ما الهدف من VLAN؟", ["تقسيم الشبكة منطقياً إلى نطاقات منفصلة", "زيادة طول الكابل", "تغيير عنوان MAC", "استبدال DNS"], 0, "VLAN تقسم شبكة Layer 2 منطقياً."], ["أي منفذ يستخدم عادةً لتوصيل حاسوب ضمن VLAN واحدة؟", ["Access", "Trunk", "Console", "WAN Serial"], 0, "Access port يخصص عادةً لجهاز طرفي."], ["ما وظيفة Trunk؟", ["نقل حركة عدة VLANs عبر وصلة واحدة", "منع كل الإطارات", "توزيع IP تلقائياً", "حل أسماء DNS"], 0, "Trunk يحمل حركة عدة VLANs."], ["ما معيار VLAN Tagging الشائع؟", ["IEEE 802.1Q", "IEEE 802.11ac", "HTTP/2", "SNMPv3"], 0, "802.1Q يضيف معلومات VLAN إلى الإطار."], ["ما الذي يحدد VLAN التي ينتمي إليها منفذ Access؟", ["إعداد Access VLAN على المنفذ", "عنوان DNS", "رقم TCP", "عنوان MAC للبوابة"], 0, "يُربط منفذ Access بـVLAN محددة."], ["ما المطلوب للاتصال بين VLAN 10 وVLAN 20؟", ["Inter-VLAN Routing", "ARP فقط", "تغيير SSID", "تفعيل FTP"], 0, "التواصل بين شبكات VLAN يحتاج وظيفة توجيه Layer 3."], ["ما فائدة VLAN مخصصة للإدارة؟", ["عزل حركة إدارة أجهزة الشبكة", "السماح للضيوف بإدارة السويتش", "إلغاء المصادقة", "توحيد كل عناوين IP"], 0, "فصل الإدارة يساعد على تقليل التعرض والوصول غير الضروري."], ["ما الذي ينبغي أن يتطابق على طرفي وصلة Trunk؟", ["إعدادات trunk وVLANs المسموح بها وNative VLAN عند استخدامها", "أسماء أجهزة المستخدمين", "إعدادات الطباعة", "خلفيات سطح المكتب"], 0, "توافق إعدادات الطرفين ضروري لمرور VLAN بشكل صحيح."], ["أي أمر يعرض منافذ trunk في Cisco؟", ["show interfaces trunk", "show ip route", "show arp", "show clock"], 0, "الأمر يعرض حالة وصلات trunk وVLANs المسموح بها."]]}, {"title": "أساسيات Routing", "icon": "🧭", "phase": "العنونة والتوجيه", "questions": [["ما وظيفة Router؟", ["تمرير حزم IP بين شبكات مختلفة", "تعلم MAC فقط", "توزيع الكهرباء", "تخزين صفحات الويب"], 0, "الراوتر يربط شبكات IP ويتخذ قرار التوجيه."], ["ما الذي يحتويه Routing Table؟", ["المسارات والوجهات وطرق الوصول إليها", "قائمة المستخدمين", "كلمات مرور Wi-Fi", "سجل الطباعة"], 0, "جدول التوجيه يحدد الشبكات المعروفة والـnext hop أو الواجهة."], ["متى يستخدم الجهاز Default Gateway؟", ["عندما تكون الوجهة خارج الشبكة المحلية", "عند طباعة ملف", "عند تغيير اسم الجهاز", "عند الوصول إلى MAC محلي معروف"], 0, "يرسل الجهاز المرور خارج الشبكة المحلية إلى البوابة الافتراضية."], ["ما المقصود بـNext Hop؟", ["الراوتر التالي الذي تمر إليه الحزمة", "آخر جهاز في LAN دائماً", "عنوان DNS", "رقم المنفذ"], 0, "Next Hop هو عنوان القفزة التالية باتجاه الوجهة."], ["أي أمر Cisco يعرض جدول التوجيه؟", ["show ip route", "show mac address-table", "show vlan brief", "show interfaces status"], 0, "show ip route يعرض IPv4 routing table."], ["هل الراوتر يقرر التوجيه اعتماداً على عنوان MAC النهائي عبر الإنترنت؟", ["نعم", "لا، يعتمد أساساً على عنوان IP والجدول", "يعتمد على اسم الموقع", "يعتمد على DNS فقط"], 1, "قرار التوجيه Layer 3 يعتمد على عنوان IP؛ وعناوين Layer 2 تتغير على كل وصلة."], ["ما وظيفة الراوتر؟", ["توجيه حزم IP بين شبكات مختلفة", "تعلم MAC فقط داخل LAN", "توزيع أسماء النطاقات", "تشفير ملفات المستخدمين"], 0, "الراوتر يربط شبكات IP ويوجه الحزم بينها."], ["ما الذي يحتويه Routing Table؟", ["الشبكات المعروفة وطرق الوصول إليها", "كلمات مرور المستخدمين", "ملفات DNS كاملة", "عناوين البريد"], 0, "جدول التوجيه يسجل الوجهات والمسارات وطرق الوصول."], ["متى يستخدم الجهاز Default Gateway؟", ["عند إرسال بيانات إلى وجهة خارج الشبكة المحلية", "عند الطباعة عبر USB", "عند تغيير خلفية الشاشة", "عند قراءة ملف محلي"], 0, "البوابة تستقبل الحركة المتجهة إلى شبكات أخرى."], ["ما المقصود بـNext Hop؟", ["الراوتر التالي الذي تُرسل إليه الحزمة", "عنوان MAC النهائي على الإنترنت", "اسم خادم DNS", "رقم منفذ التطبيق"], 0, "Next Hop هو الخطوة التالية في مسار التوجيه."], ["أي أمر Cisco يعرض جدول توجيه IPv4؟", ["show ip route", "show vlan brief", "show mac address-table", "show interfaces status"], 0, "الأمر يعرض مسارات IPv4."], ["ما المقصود بـConnected Route؟", ["شبكة متصلة مباشرة بواجهة الراوتر", "مسار تم تعلمه من DNS", "عنوان Broadcast", "مسار إلى جهاز USB"], 0, "الراوتر يضيف الشبكات المتصلة مباشرة عند تفعيل الواجهة."], ["ما الذي يفضله الراوتر عند وجود مسارين مطابقين بدرجتي تحديد مختلفتين؟", ["المسار ذو أطول بادئة مطابقة", "المسار ذو الاسم الأطول", "المسار الأقدم دائماً", "المسار ذو MAC أصغر"], 0, "Longest Prefix Match يختار المسار الأكثر تحديداً."], ["ما فائدة Default Route؟", ["توفير مسار للوجهات التي لا يوجد لها مسار أكثر تحديداً", "تحديد VLAN الافتراضية", "توزيع DNS", "منع كل الاتصالات"], 0, "المسار الافتراضي يعمل كوجهة بديلة."], ["لماذا يحتاج الاتصال إلى مسار عودة؟", ["لأن الرد يحتاج طريقاً من الوجهة إلى المصدر", "لأن MAC لا يتغير", "لأن DNS يفرض ذلك", "لأن DHCP لا يعمل"], 0, "الاتصال ثنائي الاتجاه يتطلب وصول الطلب والرد."]]}, {"title": "Static & Dynamic Routing", "icon": "🛣️", "phase": "العنونة والتوجيه", "questions": [["ما المقصود بالـStatic Route؟", ["مسار يضيفه مسؤول الشبكة يدوياً", "مسار يتعلمه الجهاز تلقائياً فقط", "عنوان MAC", "قاعدة DHCP"], 0, "المسار الثابت يُضبط يدوياً."], ["ما ميزة Static Routing في شبكة صغيرة؟", ["بساطة وتحكم واضح عند قلة المسارات", "يتكيف تلقائياً مع كل تغيير", "لا يحتاج معرفة الشبكات", "يعمل دون Routing Table"], 0, "مناسب للشبكات الصغيرة المستقرة لكنه يحتاج تحديثاً يدوياً."], ["ما بروتوكول OSPF؟", ["بروتوكول توجيه ديناميكي من نوع Link-State", "بروتوكول نقل ملفات", "بروتوكول DNS", "معيار Wi-Fi"], 0, "OSPF يتبادل معلومات المسارات ويبني تصوراً لطوبولوجيا الشبكة."], ["ما فائدة Dynamic Routing؟", ["تحديث المسارات تلقائياً وفق معلومات البروتوكول", "إلغاء عناوين IP", "منع التوجيه", "تشفير كل الحزم"], 0, "بروتوكولات التوجيه تتعلم المسارات وتعيد الحساب عند تغيرات الشبكة."], ["ما المقصود بـAdministrative Distance في Cisco؟", ["قيمة تفضيل مصدر المسار عند وجود أكثر من مصدر", "عدد أجهزة LAN", "سرعة المنفذ", "حجم الحزمة"], 0, "تُستخدم للمفاضلة بين مصادر معلومات التوجيه."], ["لماذا نختبر المسارات بعد إعدادها؟", ["للتأكد من الوصول للوجهات المطلوبة", "لتغيير MAC عشوائياً", "لإلغاء VLAN", "لإيقاف DHCP"], 0, "التحقق يثبت أن جدول التوجيه والاتصال يعملان كما خُطط لهما."], ["ما المقصود بـStatic Route؟", ["مسار يضيفه مسؤول الشبكة يدوياً", "مسار يتعلمه DNS", "عنوان MAC ثابت", "بروتوكول تشفير"], 0, "المسار الثابت يُكوّن يدوياً."], ["ما ميزة Static Routing في شبكة صغيرة؟", ["بساطة الإعداد والتحكم في مسارات محدودة", "التكيف التلقائي مع كل تغيير", "عدم الحاجة إلى جدول توجيه", "تشفير الحزم"], 0, "المسارات الثابتة مناسبة عندما تكون الوجهات قليلة ومستقرة."], ["ما نوع OSPF؟", ["بروتوكول توجيه ديناميكي من نوع Link-State", "بروتوكول نقل ملفات", "بروتوكول ويب", "بروتوكول DHCP"], 0, "OSPF بروتوكول توجيه ديناميكي يعتمد حالة الوصلة."], ["ما وظيفة بروتوكول التوجيه الديناميكي؟", ["تبادل معلومات المسارات والتكيف مع التغييرات", "تغيير عناوين MAC", "تشفير كلمات المرور", "توزيع عناوين DNS"], 0, "التوجيه الديناميكي يبادل معلومات الشبكات بين الراوترات."], ["ما الخوارزمية التي يستخدمها OSPF لحساب المسار؟", ["Dijkstra SPF", "AES", "RSA", "CRC32"], 0, "OSPF يستخدم خوارزمية Shortest Path First."], ["ما المقصود بـMetric؟", ["قيمة تستخدم لمقارنة تكلفة المسارات", "عنوان MAC للراوتر", "اسم VLAN", "رقم منفذ DNS"], 0, "Metric يساعد البروتوكول على اختيار المسار."], ["ماذا يحدث إذا لم يوجد مسار عودة في شبكة Static Routing؟", ["قد يصل الطلب ولا يعود الرد", "تنجح كل الجلسات دائماً", "يتحول TCP إلى UDP", "يعمل DHCP كراوتر"], 0, "يجب توفير مسار في الاتجاهين."], ["ما فائدة Administrative Distance في Cisco؟", ["المفاضلة بين مصادر معلومات التوجيه", "تحديد طول الكابل", "تحديد سرعة Wi-Fi", "تخصيص عنوان IP"], 0, "AD تساعد في اختيار مصدر المسار عند تعدد المصادر."], ["ما أفضل تحقق بعد ضبط OSPF؟", ["فحص الجيران وجدول التوجيه واختبار الوصول", "تغيير كلمات المرور فقط", "إيقاف كل الواجهات", "حذف VLANs"], 0, "يجب التحقق من علاقات الجوار والمسارات والاتصال."]]}, {"title": "DHCP & DNS", "icon": "📡", "phase": "خدمات الشبكة", "questions": [["ما وظيفة DHCP؟", ["توزيع إعدادات IP تلقائياً", "ترجمة أسماء النطاقات", "تشفير الويب", "توجيه الحزم"], 0, "DHCP يوزع IP والقناع والبوابة وDNS وغيرها حسب الإعداد."], ["ما وظيفة DNS؟", ["ترجمة أسماء النطاقات إلى سجلات وعناوين مثل IP", "توزيع MAC", "تشفير Wi-Fi", "إدارة VLAN"], 0, "DNS يساعد الأجهزة في العثور على الخدمات باستخدام أسماء مفهومة."], ["ما ترتيب DORA في DHCP؟", ["Discover, Offer, Request, Acknowledge", "Data, Open, Route, Accept", "Discover, Operate, Reply, Add", "Domain, Offer, Resolve, Assign"], 0, "DORA هي المراحل الأربع الشائعة للحصول على lease عبر DHCP."], ["ما السجل الذي يربط اسم مضيف بعنوان IPv4؟", ["A", "MX", "PTR فقط", "TXT"], 0, "سجل A يربط الاسم بعنوان IPv4."], ["ما وظيفة DHCP Reservation؟", ["تخصيص عنوان محدد لجهاز وفق معرفه مثل MAC", "حجز اسم نطاق على الإنترنت", "منع DNS", "إنشاء VLAN"], 0, "Reservation يجعل الجهاز يحصل غالباً على العنوان المحدد له."], ["أي أداة تساعد في اختبار استعلام DNS؟", ["nslookup", "tracert فقط", "format", "mkdir"], 0, "nslookup يرسل استعلامات DNS ويعرض الإجابة."], ["ما وظيفة DHCP؟", ["توزيع إعدادات IP تلقائياً على العملاء", "تحويل أسماء النطاقات إلى IP", "توجيه الحزم بين الشبكات", "تشفير اتصال الويب"], 0, "DHCP يوزع عناوين وإعدادات الشبكة."], ["ما وظيفة DNS؟", ["ترجمة أسماء النطاقات إلى عناوين IP", "توزيع MAC", "إنشاء VLAN", "تحديد سرعة الكابل"], 0, "DNS يحل أسماء المضيفين إلى سجلات وعناوين."], ["ما الترتيب الصحيح لرسائل DORA؟", ["Discover ثم Offer ثم Request ثم Acknowledge", "Offer ثم Discover ثم ACK ثم Request", "Request ثم ACK ثم Discover ثم Offer", "Discover ثم Request ثم Offer ثم ACK"], 0, "DORA يصف تسلسل الحصول على تأجير DHCP."], ["أي سجل DNS يربط اسماً بعنوان IPv4؟", ["A", "AAAA", "MX", "PTR"], 0, "سجل A يربط الاسم بعنوان IPv4."], ["أي سجل DNS يربط اسماً بعنوان IPv6؟", ["AAAA", "A", "MX", "TXT"], 0, "سجل AAAA يربط الاسم بعنوان IPv6."], ["ما فائدة DHCP Reservation؟", ["تخصيص العنوان نفسه عادةً لعميل محدد وفق هويته", "منع العميل من الاتصال دائماً", "حذف سجلات DNS", "تغيير MAC الخاص بالعميل"], 0, "الحجز يربط هوية العميل بعنوان محدد ضمن DHCP."], ["ما الأمر الذي يختبر استعلام DNS في Windows؟", ["nslookup", "tracert", "hostname", "tasklist"], 0, "nslookup يرسل استعلامات إلى DNS."], ["ما معنى DHCP Scope؟", ["نطاق العناوين والإعدادات التي يوزعها الخادم", "قائمة مواقع الويب", "جدول MAC في السويتش", "نوع كابل"], 0, "Scope يحدد مجموعة العناوين المتاحة للعملاء."], ["ما سبب ظهور عنوان 169.254.x.x غالباً في Windows؟", ["تعذر الحصول على عنوان من DHCP", "نجاح DNS", "تفعيل IPv6 فقط", "استخدام عنوان Loopback"], 0, "قد يستخدم Windows APIPA عند عدم الحصول على DHCP."]]}, {"title": "TCP وUDP والمنافذ", "icon": "🚦", "phase": "بروتوكولات الاتصال", "questions": [["أي بروتوكول يوفر اتصالاً موثوقاً مع ترتيب وإعادة إرسال؟", ["TCP", "UDP", "ARP", "ICMP"], 0, "TCP يوفر آليات موثوقية وترتيب وتدفق."], ["ما السمة الأساسية لـUDP؟", ["لا ينشئ اتصالاً ويضيف overhead أقل", "يضمن التسليم والترتيب", "يستخدم مصافحة ثلاثية", "هو بروتوكول توجيه"], 0, "UDP أبسط ولا يضمن التسليم أو الترتيب على مستوى البروتوكول."], ["ما رقم المنفذ الافتراضي لـHTTP؟", ["80", "443", "22", "53"], 0, "HTTP يستخدم TCP port 80 تقليدياً."], ["ما رقم المنفذ الافتراضي لـHTTPS؟", ["21", "25", "443", "110"], 2, "HTTPS يستخدم عادة TCP 443، مع وجود HTTP/3 فوق QUIC/UDP."], ["ما المنفذ الشائع لـDNS؟", ["53", "67", "3389", "8080"], 0, "DNS يستخدم المنفذ 53 عبر UDP أو TCP بحسب الحالة."], ["ما فائدة Port Number؟", ["تمييز الخدمة أو التطبيق على الجهاز", "تحديد MAC", "تحديد VLAN", "تحديد نوع الكابل"], 0, "رقم المنفذ يحدد نقطة الاتصال الخاصة بالخدمة على المضيف."], ["أي بروتوكول يوفر ترتيب البيانات وإعادة الإرسال؟", ["TCP", "UDP", "ARP", "DNS"], 0, "TCP يوفر آليات الموثوقية والترتيب وإعادة الإرسال."], ["ما السمة الأساسية لـUDP؟", ["بروتوكول غير قائم على الاتصال", "يضمن التسليم والترتيب دائماً", "يستخدم مصافحة ثلاثية", "يعمل فقط على الطبقة الفيزيائية"], 0, "UDP لا ينشئ اتصالاً ولا يضمن التسليم."], ["ما ترتيب TCP Three-Way Handshake؟", ["SYN ثم SYN-ACK ثم ACK", "ACK ثم SYN ثم FIN", "DNS ثم ARP ثم TCP", "FIN ثم RST ثم ACK"], 0, "هذه هي خطوات بدء اتصال TCP."], ["ما المنفذ الافتراضي لـSSH؟", ["22", "21", "23", "25"], 0, "SSH يستخدم المنفذ 22 افتراضياً."], ["ما المنفذ الافتراضي لـTelnet؟", ["23", "22", "53", "443"], 0, "Telnet يستخدم المنفذ 23 وهو غير مشفر افتراضياً."], ["ما المنفذ الشائع لـDNS؟", ["53", "67", "80", "110"], 0, "DNS يستخدم المنفذ 53 عبر UDP أو TCP حسب الحالة."], ["ما المنفذ الافتراضي لـDHCP Server؟", ["UDP 67", "TCP 67", "UDP 80", "TCP 443"], 0, "خادم DHCP يستمع عادةً على UDP 67."], ["أي تطبيق قد يفضل UDP لتقليل التأخير؟", ["مكالمة صوتية مباشرة", "جلسة SSH تفاعلية", "نقل ملف عبر FTP", "صفحة HTTP تقليدية"], 0, "تطبيقات الزمن الحقيقي قد تفضل UDP لتقليل التأخير."], ["ما وظيفة رقم Port؟", ["تمييز الخدمة أو التطبيق على الجهاز", "تحديد عنوان الشبكة", "تحديد عنوان MAC", "تحديد قناة Wi-Fi"], 0, "أرقام المنافذ تميز الخدمات ضمن الجهاز."]]}, {"title": "HTTP وHTTPS وTLS", "icon": "🔒", "phase": "أمن الشبكات", "questions": [["ما الفرق الأساسي بين HTTP وHTTPS؟", ["HTTPS يحمي الاتصال باستخدام TLS", "HTTP أسرع دائماً", "HTTPS لا يستخدم TCP", "لا فرق"], 0, "HTTPS هو HTTP عبر قناة محمية بـTLS."], ["ما الهدف من TLS؟", ["توفير السرية والسلامة والتحقق من هوية الطرف وفق الشهادة", "توزيع IP", "توجيه الحزم", "إدارة VLAN"], 0, "TLS يحمي البيانات أثناء النقل ويوفر آليات تحقق."], ["ما دور Digital Certificate؟", ["ربط هوية الموقع بمفتاح عام والتحقق منها", "تخزين كلمات مرور المستخدمين", "تحديد عنوان MAC", "توزيع DNS"], 0, "الشهادة الرقمية تساعد العميل على التحقق من هوية الخادم."], ["أي جزء من اتصال HTTPS يثبت هوية الموقع للمتصفح؟", ["التحقق من شهادة الخادم وسلسلة الثقة", "عنوان MAC", "DHCP Offer", "جدول ARP"], 0, "المتصفح يتحقق من الشهادة وصلاحيتها واسم النطاق وسلسلة الثقة."], ["هل HTTPS يعني أن الموقع نفسه موثوق وآمن من كل النواحي؟", ["نعم دائماً", "لا، هو يحمي الاتصال ولا يضمن سلامة محتوى الموقع", "نعم إذا كان المنفذ 443", "يعني أن الجهاز خالٍ من الفيروسات"], 1, "TLS يحمي القناة لكنه لا يضمن أن الموقع صادق أو خالٍ من المحتوى الضار."], ["ما المقصود بـHTTP Status Code 404؟", ["المورد غير موجود", "نجاح الطلب", "إعادة توجيه دائمة", "خطأ خادم داخلي"], 0, "404 تعني أن المورد المطلوب لم يتم العثور عليه."], ["ما المنفذ الافتراضي لـHTTP؟", ["80", "443", "22", "53"], 0, "HTTP يستخدم المنفذ 80 افتراضياً."], ["ما المنفذ الافتراضي لـHTTPS؟", ["443", "80", "25", "110"], 0, "HTTPS يستخدم المنفذ 443 افتراضياً."], ["ما الهدف الرئيسي من TLS؟", ["توفير السرية وسلامة البيانات ومصادقة الطرف", "توزيع عناوين IP", "توجيه الحزم", "تحديد VLAN"], 0, "TLS يحمي البيانات أثناء انتقالها ويوفر آليات مصادقة."], ["ما وظيفة Digital Certificate؟", ["ربط هوية جهة بمفتاح عام ضمن بنية ثقة", "تحديد عنوان MAC", "توزيع DHCP", "اختيار قناة Wi-Fi"], 0, "الشهادة تربط الهوية بالمفتاح العام وتوقعها جهة تصديق."], ["ماذا يعني HTTP 404؟", ["المورد المطلوب غير موجود", "نجاح الطلب", "إعادة توجيه دائمة", "خطأ مصادقة فقط"], 0, "404 يشير إلى عدم العثور على المورد."], ["ماذا يعني HTTP 500؟", ["خطأ داخلي في الخادم", "نجاح الطلب", "إعادة توجيه دائمة", "المورد غير موجود"], 0, "500 رمز خطأ عام من جهة الخادم."], ["هل HTTPS يثبت أن محتوى الموقع صادق؟", ["لا، فهو يحمي الاتصال ولا يضمن صحة المحتوى", "نعم في جميع الحالات", "نعم إذا كان النطاق قصيراً", "نعم إذا كان الموقع مشهوراً"], 0, "HTTPS لا يضمن موثوقية المحتوى أو الجهة بذاتها."], ["ما دور Certificate Authority؟", ["إصدار شهادات رقمية وفق عملية تحقق", "توزيع عناوين IP", "إدارة VLAN", "تحديد منافذ TCP"], 0, "جهة التصديق تصدر الشهادات ضمن سلسلة الثقة."], ["ما المقصود بـHTTP GET؟", ["طلب الحصول على مورد", "حذف مورد بالضرورة", "إنشاء نفق VPN", "توزيع عنوان IP"], 0, "GET يستخدم عادةً لطلب تمثيل مورد."]]}, {"title": "NAT وPAT", "icon": "🔁", "phase": "العنونة والتوجيه", "questions": [["ما وظيفة NAT؟", ["ترجمة عناوين IP بين نطاقات مختلفة", "ترجمة أسماء النطاقات", "تشفير TCP", "توزيع VLAN"], 0, "NAT يغير عناوين IP وفق قواعد الترجمة."], ["ما الذي يميز PAT؟", ["استخدام أرقام المنافذ لتمييز اتصالات متعددة", "ترجمة أسماء المواقع", "تغيير MAC فقط", "منع كل الاتصالات الواردة"], 0, "PAT يسمح لعدة أجهزة بمشاركة عنوان عام باستخدام أرقام منافذ مختلفة."], ["لماذا تستخدم الشبكات المنزلية NAT غالباً؟", ["لتمكين عدة أجهزة بعناوين خاصة من مشاركة عنوان عام", "لزيادة عدد عناوين IPv6", "لإلغاء الراوتر", "لتحويل UDP إلى TCP"], 0, "NAT/PAT شائع لمشاركة اتصال الإنترنت."], ["هل NAT بديل كامل عن Firewall؟", ["نعم", "لا، ليس بديلاً كاملاً عن سياسة جدار ناري", "نعم في كل الشبكات", "هو بروتوكول تشفير"], 1, "NAT ليس بحد ذاته نظاماً كاملاً للتحكم الأمني في المرور."], ["ما المقصود بـInside Local في مصطلحات NAT؟", ["عنوان الجهاز الداخلي كما يظهر داخل الشبكة", "العنوان العام للخادم الخارجي", "عنوان DNS", "عنوان البث"], 0, "Inside Local هو العنوان الداخلي المحلي قبل الترجمة."], ["ما فائدة Static NAT؟", ["ربط ثابت بين عنوان داخلي وعنوان مترجم", "توزيع عناوين ديناميكية", "تشفير الحزم", "اكتشاف MAC"], 0, "Static NAT ينشئ mapping ثابتاً بين عنوانين."], ["ما وظيفة NAT؟", ["ترجمة عناوين IP بين نطاقات الشبكة", "تشفير كل البيانات", "حل أسماء DNS", "توزيع VLAN IDs"], 0, "NAT يغير عناوين IP وفق قواعد الترجمة."], ["ما الذي يميز PAT عن NAT التقليدي؟", ["استخدام أرقام المنافذ لتمييز الاتصالات", "استخدام MAC بدلاً من IP", "إلغاء جدول الترجمة", "تشفير الحزم"], 0, "PAT يستخدم المنافذ لتمييز عدة جلسات."], ["لماذا تستخدم الشبكات المنزلية PAT؟", ["لتمكين عدة أجهزة من مشاركة عنوان عام", "لإعطاء كل جهاز عنواناً عاماً مستقلاً", "لإلغاء Default Gateway", "لمنع الاتصال بالإنترنت"], 0, "PAT يتيح مشاركة عنوان IPv4 عام."], ["هل NAT بديل كامل عن Firewall؟", ["لا، فهما يؤديان وظائف مختلفة", "نعم دائماً", "نعم إذا كان PAT مفعلاً", "لا يمكن استخدامهما معاً"], 0, "NAT لا يعوض سياسة جدار الحماية."], ["ما المقصود بـInside Local؟", ["عنوان الجهاز الداخلي كما يظهر داخل الشبكة", "العنوان العام الذي يراه الإنترنت", "عنوان DNS الخارجي", "عنوان Broadcast"], 0, "Inside Local هو العنوان الداخلي للمضيف قبل الترجمة."], ["ما وظيفة Static NAT؟", ["إنشاء ربط ثابت بين عنوان داخلي وخارجي", "تغيير العنوان كل ثانية", "توزيع DHCP", "تشفير Wi-Fi"], 0, "Static NAT يحافظ على تعيين ثابت."], ["ما المقصود بـNAT Pool؟", ["مجموعة عناوين يمكن استخدامها في الترجمة الديناميكية", "مجموعة منافذ السويتش", "قائمة DNS", "مجموعة كلمات مرور"], 0, "NAT Pool توفر عناوين خارجية للتعيين."], ["ما وظيفة Port Forwarding؟", ["توجيه اتصالات واردة على منفذ إلى خدمة داخلية محددة", "حظر كل المنافذ", "تغيير SSID", "توزيع عناوين IPv6"], 0, "Port Forwarding يوجه اتصالات واردة إلى مضيف وخدمة داخلية."], ["ما الذي يجب مراجعته عند تعطل الترجمة؟", ["قواعد NAT والواجهات وجدول الترجمات", "لون الكابل", "إعدادات الشاشة", "اسم المستخدم المحلي فقط"], 0, "هذه العناصر توضح ما إذا كانت الترجمة تطبق كما هو متوقع."]]}, {"title": "Wireless Networking", "icon": "📶", "phase": "الشبكات المحلية", "questions": [["ما وظيفة Access Point؟", ["ربط الأجهزة اللاسلكية بالشبكة المحلية", "توزيع عناوين عامة فقط", "تشفير الملفات", "استبدال DNS"], 0, "نقطة الوصول توفر اتصال Wi-Fi بالشبكة."], ["ماذا يمثل SSID؟", ["اسم الشبكة اللاسلكية", "عنوان IP", "كلمة مرور الراوتر", "رقم قناة Ethernet"], 0, "SSID هو الاسم الذي يظهر للمستخدم عند اختيار شبكة Wi-Fi."], ["أي نطاق غالباً يوفر مدى أفضل عبر العوائق مع ازدحام أكبر؟", ["2.4 GHz", "5 GHz", "6 GHz دائماً", "60 GHz"], 0, "2.4 GHz غالباً ينتشر لمسافة أفضل لكنه أكثر ازدحاماً."], ["ما فائدة WPA2/WPA3؟", ["حماية اتصال Wi-Fi بالمصادقة والتشفير", "توزيع DHCP", "توجيه IPv6", "تسمية VLAN"], 0, "WPA2 وWPA3 معياران لأمن الشبكات اللاسلكية."], ["لماذا نختار قنوات Wi-Fi بعناية؟", ["لتقليل التداخل وتحسين الأداء", "لتغيير عنوان MAC", "لزيادة عدد منافذ الراوتر", "لإلغاء التشفير"], 0, "القنوات المتداخلة أو المزدحمة قد تؤثر في جودة الاتصال."], ["ما الممارسة الأفضل لشبكة الضيوف؟", ["عزلها عن موارد الشبكة الداخلية", "استخدام نفس صلاحيات الإدارة", "إيقاف كلمة المرور", "ربطها مباشرة بخادم الملفات"], 0, "شبكة الضيوف يفضل فصلها وتقييد وصولها للموارد الداخلية."], ["ما وظيفة Access Point؟", ["ربط الأجهزة اللاسلكية بالشبكة", "توزيع عناوين DNS فقط", "توجيه الإنترنت بين الدول", "تخزين الملفات"], 0, "نقطة الوصول توفر اتصال Wi-Fi للشبكة."], ["ما الذي يمثله SSID؟", ["اسم الشبكة اللاسلكية", "كلمة المرور", "عنوان IP", "رقم القناة دائماً"], 0, "SSID هو الاسم الذي يراه المستخدم للشبكة."], ["أي نطاق لاسلكي يملك مدى أفضل غالباً عبر العوائق؟", ["2.4 GHz", "5 GHz", "6 GHz دائماً", "60 GHz"], 0, "2.4 GHz غالباً ينتشر لمسافة أبعد ويخترق العوائق بصورة أفضل."], ["ما فائدة WPA2 أو WPA3؟", ["حماية الاتصال اللاسلكي بالمصادقة والتشفير", "زيادة سرعة المعالج", "توزيع IP", "تغيير MAC"], 0, "WPA2/WPA3 يوفران حماية للشبكة اللاسلكية."], ["لماذا نختار قنوات Wi-Fi بعناية؟", ["لتقليل التداخل مع الشبكات المجاورة", "لزيادة عدد عناوين IPv4", "لإلغاء كلمة المرور", "لمنع استخدام DHCP"], 0, "اختيار القناة يقلل التداخل ويحسن الأداء."], ["ما أفضل طريقة لعزل شبكة الضيوف؟", ["وضعها في VLAN أو شبكة منفصلة مع قواعد وصول", "استخدام كلمة مرور الإدارة نفسها", "السماح بالوصول لكل الخوادم", "تعطيل التشفير"], 0, "العزل يقلل وصول الضيوف إلى الموارد الداخلية."], ["ما المقصود بـRoaming؟", ["انتقال الجهاز بين نقاط وصول متوافقة", "تغيير اسم المستخدم", "إيقاف DHCP", "تبديل IPv4 إلى IPv6"], 0, "Roaming يسمح بالانتقال بين نقاط الوصول."], ["ما أثر وضع نقطة الوصول في مكان مركزي ومفتوح؟", ["تحسين فرص توزيع الإشارة", "إلغاء التداخل تماماً", "زيادة عدد منافذ السويتش", "تغيير عنوان الشبكة"], 0, "الموقع المناسب يساعد على تحسين التغطية."], ["ما الإجراء المناسب عند انتهاء دعم معيار تشفير قديم؟", ["الانتقال إلى معيار أحدث مدعوم مثل WPA3 أو WPA2 قوي", "إلغاء كلمة المرور", "استخدام شبكة مفتوحة", "إخفاء SSID فقط"], 0, "المعايير الأحدث توفر حماية أقوى من الخيارات القديمة."]]}, {"title": "ACL وأمن الشبكات", "icon": "🛡️", "phase": "أمن الشبكات", "questions": [["ما وظيفة Access Control List؟", ["السماح أو المنع لحركة مرور وفق قواعد", "توزيع أسماء النطاقات", "ضغط الملفات", "إنشاء كابلات"], 0, "ACL تطابق حركة المرور مع شروط ثم تسمح أو تمنع."], ["ما مبدأ Least Privilege؟", ["منح أقل صلاحيات لازمة لأداء المهمة", "منح الجميع صلاحيات مدير", "منع كل المستخدمين", "استخدام كلمة مرور واحدة"], 0, "تقليل الصلاحيات يحد من أثر الأخطاء أو الاختراق."], ["ما المقصود بـImplicit Deny في ACL تقليدية؟", ["رفض ما لم تسمح به قاعدة صريحة", "السماح بكل شيء", "إعادة تشغيل الراوتر", "تغيير عنوان IP"], 0, "في نهاية ACL يوجد رفض ضمني للحركة التي لم تطابق سماحاً."], ["ما وظيفة Firewall؟", ["تطبيق سياسة للتحكم في حركة المرور", "ترجمة DNS فقط", "توزيع MAC", "زيادة سرعة المعالج"], 0, "الجدار الناري يراقب المرور ويسمح أو يمنع وفق السياسة."], ["ما الأفضل عند كتابة قواعد ACL؟", ["تحديد مصادر ووجهات وخدمات مطلوبة بأقل نطاق مناسب", "السماح لأي مصدر إلى أي وجهة", "وضع قواعد عشوائية", "تعطيل التسجيل دائماً"], 0, "القواعد الدقيقة تقلل الوصول غير الضروري."], ["لماذا نراجع ACL بعد تطبيقها؟", ["للتأكد من السماح بالخدمات المطلوبة ومنع غير المصرح به", "لتغيير أسماء الأجهزة", "لإلغاء التوجيه", "لزيادة طول الكابل"], 0, "الاختبار يمنع تعطيل خدمات مشروعة أو ترك وصول زائد."], ["ما وظيفة ACL؟", ["السماح بحركة مرور محددة أو منعها وفق قواعد", "توزيع عناوين IP", "حل أسماء النطاقات", "مراقبة درجة الحرارة"], 0, "ACL ترشح الحركة حسب شروط محددة."], ["ما مبدأ Least Privilege؟", ["منح الحد الأدنى من الصلاحيات اللازمة", "منح كل المستخدمين صلاحيات الإدارة", "منع كل المستخدمين", "استخدام كلمة مرور واحدة"], 0, "المبدأ يقلل الصلاحيات إلى ما تتطلبه المهمة."], ["ما المقصود بـImplicit Deny؟", ["رفض الحركة التي لم تطابق قاعدة سماح", "السماح بكل حركة غير معروفة", "تغيير عنوان IP", "تفعيل DHCP"], 0, "في ACL تقليدية يوجد منع ضمني في النهاية."], ["ما وظيفة Firewall؟", ["تطبيق سياسة للتحكم في حركة المرور", "توزيع عناوين MAC", "تحديد أسماء المستخدمين فقط", "زيادة مدى Wi-Fi"], 0, "جدار الحماية يسمح أو يمنع المرور وفق السياسة."], ["ما الأفضل عند كتابة ACL؟", ["البدء بالمتطلبات ثم قواعد محددة واختبارها", "السماح للجميع ثم تركها", "كتابة قواعد غير موثقة", "منع كل DNS دون تحليل"], 0, "القواعد يجب أن تعكس المتطلبات وتُختبر."], ["لماذا نراجع ACL بعد تطبيقها؟", ["للتأكد من عدم حجب خدمة مطلوبة أو السماح بحركة غير مرغوبة", "لتغيير نوع الكابل", "لزيادة مساحة القرص", "لتحديث المتصفح"], 0, "المراجعة تتحقق من صحة السياسة وتأثيرها."], ["أي نوع ACL يمكنه تحديد البروتوكول والمنافذ؟", ["Extended ACL", "Standard ACL فقط", "MAC Table", "DHCP Scope"], 0, "Extended ACL توفر شروطاً أكثر تفصيلاً."], ["ماذا يعني Inbound ACL؟", ["فحص الحركة عند دخولها الواجهة", "فحص الحركة بعد خروجها فقط", "تشفير البيانات اللاسلكية", "توزيع IP للعملاء"], 0, "Inbound يطبق الترشيح على الحركة الداخلة للواجهة."], ["ما الهدف من توثيق سبب كل قاعدة ACL؟", ["تسهيل المراجعة والصيانة وفهم السياسة", "إخفاء الإعدادات", "زيادة عدد القواعد", "منع التحديثات"], 0, "التوثيق يوضح الغرض من القاعدة ويسهل مراجعتها."]]}, {"title": "استكشاف أعطال الشبكات", "icon": "🧰", "phase": "التشغيل والتحليل", "questions": [["ما أول خطوة منهجية عند الإبلاغ عن مشكلة اتصال؟", ["تحديد الأعراض والنطاق وجمع المعلومات", "إعادة ضبط كل الأجهزة فوراً", "حذف إعدادات الراوتر", "تغيير كل العناوين"], 0, "ابدأ بفهم المشكلة: جهاز واحد أم عدة أجهزة؟ ومتى بدأت؟"], ["ما وظيفة ping؟", ["اختبار إمكانية الوصول باستخدام ICMP Echo غالباً", "عرض DNS Zone", "تعديل VLAN", "عرض ملفات النظام"], 0, "ping يساعد على اختبار الوصول وزمن الاستجابة وفقد الحزم."], ["ما وظيفة tracert في Windows؟", ["إظهار القفزات باتجاه الوجهة", "عرض كلمات المرور", "توزيع IP", "تغيير MAC"], 0, "tracert يعرض المسار عبر القفزات باستخدام TTL."], ["أي أمر يعرض إعدادات IP في Windows؟", ["ipconfig", "show vlan", "ls", "mkdir"], 0, "ipconfig يعرض إعدادات واجهات الشبكة."], ["أي أداة تفحص حل أسماء DNS؟", ["nslookup", "ping MAC", "format", "tasklist"], 0, "nslookup يختبر استعلامات DNS."], ["لماذا نوثق خطوات استكشاف العطل؟", ["لتسهيل المتابعة وتجنب تكرار الخطوات", "لإخفاء المشكلة", "لزيادة زمن الإصلاح", "لإلغاء الحاجة للاختبار"], 0, "التوثيق يوضح السبب والإجراء والنتيجة."], ["ما أول خطوة عند استقبال بلاغ عطل؟", ["جمع المعلومات وتحديد نطاق المشكلة", "إعادة ضبط كل الأجهزة", "حذف إعدادات الشبكة", "تغيير كل عناوين IP"], 0, "جمع المعلومات يحدد نطاق المشكلة قبل التغيير."], ["ما وظيفة ping؟", ["اختبار إمكانية الوصول باستخدام ICMP Echo", "عرض جدول MAC", "توزيع DHCP", "تحليل ملفات النظام"], 0, "ping يختبر الاستجابة عبر رسائل ICMP."], ["ما وظيفة tracert في Windows؟", ["عرض القفزات نحو وجهة", "تغيير عنوان IP", "عرض سجلات DNS فقط", "إعداد VLAN"], 0, "tracert يساعد على تتبع مسار الحزم."], ["أي أمر يعرض إعدادات IP في Windows؟", ["ipconfig", "format", "tasklist", "dir"], 0, "ipconfig يعرض إعدادات واجهات الشبكة."], ["أي أداة تساعد في فحص DNS؟", ["nslookup", "ping -t فقط", "net user", "diskpart"], 0, "nslookup يختبر استعلامات DNS."], ["إذا فشل الاتصال بالبوابة، ما الذي تفحصه أولاً؟", ["الكابل أو Wi-Fi وإعداد IP والبوابة", "محتوى الموقع البعيد فقط", "إعدادات الطابعة", "ملفات الصوت"], 0, "فشل الوصول إلى البوابة يستدعي فحص الاتصال المحلي والإعدادات."], ["ما فائدة عزل المشكلة إلى جهاز أو شبكة كاملة؟", ["تضييق نطاق الأسباب المحتملة", "زيادة عدد الأعطال", "إلغاء الحاجة إلى الاختبارات", "تغيير نظام التشغيل"], 0, "تحديد النطاق يوجه الفحص إلى المكونات المشتركة أو الفردية."], ["ما المقصود بـBaseline في استكشاف الأعطال؟", ["مقارنة الأداء الحالي بأداء طبيعي معروف", "تغيير كل إعدادات الراوتر", "حذف سجلات النظام", "تحديد عنوان MAC"], 0, "خط الأساس يوضح ما إذا كان الأداء الحالي غير معتاد."], ["لماذا يجب اختبار الحل بعد تطبيقه؟", ["للتأكد من زوال المشكلة وعدم ظهور أثر جانبي", "لإثبات أن الجهاز يعمل دون قياس", "لتغيير كلمة المرور", "لإيقاف المراقبة"], 0, "التحقق بعد الإصلاح يثبت نجاح الحل."]]}, {"title": "Wireshark وتحليل المرور", "icon": "🦈", "phase": "التشغيل والتحليل", "questions": [["ما وظيفة Wireshark؟", ["التقاط وتحليل حزم الشبكة", "توزيع عناوين IP", "إدارة كلمات المرور", "تصميم VLAN"], 0, "Wireshark يعرض الحزم والبروتوكولات لتسهيل التحليل."], ["ما الفرق بين Capture Filter وDisplay Filter؟", ["الأول يحدد ما يلتقط، والثاني ما يعرض بعد الالتقاط", "لا فرق", "الأول للتشفير والثاني للتوجيه", "Display Filter يمنع الحزم من الشبكة"], 0, "Capture filter يحدد الالتقاط، وDisplay filter يرشح العرض."], ["أي Display Filter يعرض DNS؟", ["dns", "http.port", "tcp.handshake", "ip.mac"], 0, "المرشح dns يعرض حزم DNS."], ["ما الحزم التي تمثل TCP Three-Way Handshake؟", ["SYN ثم SYN/ACK ثم ACK", "ACK ثم FIN ثم DNS", "ARP ثم DHCP ثم HTTP", "GET ثم POST ثم PUT"], 0, "إنشاء اتصال TCP يبدأ عادة بتبادل SYN وSYN/ACK وACK."], ["هل التقاط المرور يجب أن يتم على شبكة تملك تصريحاً بمراقبتها؟", ["نعم", "لا", "فقط في الليل", "فقط على Wi-Fi"], 0, "يجب أن يكون الالتقاط في مختبر أو شبكة لديك تصريح واضح بمراقبتها."], ["ما فائدة تحليل DNS Query في Wireshark؟", ["فهم طلبات حل الأسماء والاستجابات", "تغيير عنوان الراوتر", "تشفير كلمات المرور", "توزيع VLAN"], 0, "يمكن رؤية اسم النطاق المطلوب والاستجابة المرتبطة به."], ["ما وظيفة Wireshark؟", ["التقاط وتحليل حزم الشبكة", "توزيع عناوين IP", "إنشاء VLAN تلقائياً", "إدارة كلمات المرور"], 0, "Wireshark أداة لتحليل حركة الشبكة."], ["ما الفرق بين Capture Filter وDisplay Filter؟", ["الأول يحدد ما يُلتقط والثاني يحدد ما يُعرض", "كلاهما يغير عناوين IP", "الأول يعرض النتائج والثاني يوقف الالتقاط", "لا يوجد فرق"], 0, "Capture Filter يعمل أثناء الالتقاط، وDisplay Filter بعده."], ["أي Display Filter يعرض DNS؟", ["dns", "tcp", "arp", "icmp"], 0, "المرشح dns يعرض حزم DNS."], ["ما ترتيب TCP Handshake؟", ["SYN ثم SYN-ACK ثم ACK", "ACK ثم FIN ثم SYN", "ARP ثم DNS ثم DHCP", "FIN ثم SYN ثم RST"], 0, "هذه هي خطوات إنشاء اتصال TCP."], ["ما فائدة Packet Details؟", ["عرض حقول البروتوكولات داخل الحزمة المحددة", "عرض كلمات مرور كل الأجهزة", "تغيير محتوى الحزمة", "إعداد الراوتر"], 0, "Packet Details تعرض بنية البروتوكولات وحقولها."], ["ما فائدة Packet Bytes؟", ["عرض البيانات الخام بالصيغة السداسية والنصية", "عرض جدول التوجيه", "تغيير عنوان MAC", "إنشاء DNS Record"], 0, "Packet Bytes تعرض محتوى الحزمة الخام."], ["ما الذي قد يشير إليه TCP Retransmission؟", ["إعادة إرسال بيانات لم يصل تأكيدها كما هو متوقع", "نجاح DHCP دائماً", "تغيير VLAN", "انتهاء صلاحية DNS"], 0, "إعادة الإرسال قد تشير إلى فقد أو تأخير أو غياب ACK."], ["ما المرشح الذي يعرض حزم ARP؟", ["arp", "http", "tls", "smtp"], 0, "المرشح arp يعرض رسائل ARP."], ["ما الشرط الأساسي لالتقاط حركة شبكة؟", ["وجود ملكية أو تصريح واضح ضمن نطاق العمل", "أن تكون الشبكة ظاهرة فقط", "أن تكون كلمة المرور معروفة", "أن يكون الجهاز قريباً"], 0, "يجب أن يتم الالتقاط في نطاق مصرح به."]]}, {"title": "خدمات الشبكة وتصميمها", "icon": "🏢", "phase": "التصميم والإدارة", "questions": [["ما الذي يجب تحديده قبل تصميم شبكة شركة صغيرة؟", ["عدد المستخدمين والأقسام والخدمات والمتطلبات", "لون الكابلات فقط", "نوع لوحة المفاتيح", "أسماء المواقع المفضلة"], 0, "التصميم يبدأ بجمع المتطلبات وفهم بيئة العمل."], ["ما وظيفة File Server؟", ["توفير تخزين ومشاركة ملفات مركزية", "توزيع عناوين MAC", "توجيه الإنترنت", "تشفير Wi-Fi"], 0, "خادم الملفات يوفر وصولاً منظماً للملفات والصلاحيات."], ["لماذا نقسم أقسام الشركة إلى VLANs؟", ["لتحسين التنظيم والعزل وإدارة المرور", "لزيادة سرعة الطابعة", "لإلغاء IP", "لتوحيد كل الأجهزة في نطاق واحد"], 0, "التقسيم المنطقي يسهل إدارة الشبكة والسياسات."], ["ما الخدمة التي تمنح الأجهزة عناوين IP تلقائياً؟", ["DHCP", "DNS", "HTTP", "NTP"], 0, "DHCP يوزع إعدادات الشبكة."], ["ما الذي يجب أن يتضمنه مخطط الشبكة المنطقي؟", ["الأجهزة والروابط والشبكات وVLANs وعناوينها", "أثاث المكتب فقط", "كلمات مرور المستخدمين", "صور الموظفين"], 0, "المخطط المنطقي يوضح الاتصال والعنونة والتقسيم."], ["ما فائدة وجود DNS داخلي في شركة؟", ["حل أسماء الخدمات والأجهزة الداخلية", "تشفير كل الملفات", "استبدال السويتش", "منع DHCP"], 0, "DNS الداخلي يساعد المستخدمين والخدمات في الوصول بالأسماء."], ["ما أول مدخلات تصميم شبكة شركة؟", ["عدد المستخدمين والأقسام والتطبيقات ومتطلبات العمل", "ألوان الأجهزة", "نوع شاشات الموظفين", "أسماء المواقع المفضلة"], 0, "التصميم يبدأ من المتطلبات الفعلية."], ["ما وظيفة File Server؟", ["تخزين ومشاركة الملفات مع صلاحيات وصول", "توجيه الحزم", "إدارة قنوات Wi-Fi", "توزيع منافذ TCP"], 0, "خادم الملفات يوفر تخزيناً مركزياً ومشاركة منظمة."], ["لماذا تستخدم VLANs للأقسام؟", ["للعزل المنطقي وتسهيل تطبيق السياسات", "لزيادة عدد عناوين MAC", "لإلغاء التوجيه", "لمنع استخدام DHCP"], 0, "VLAN تفصل نطاقات الأقسام منطقياً."], ["ما الخدمة التي تمنح الأجهزة IP تلقائياً؟", ["DHCP", "DNS", "NTP", "SNMP"], 0, "DHCP يوزع عناوين وإعدادات الشبكة."], ["ما الذي يوضحه Logical Network Diagram؟", ["العلاقات المنطقية بين الشبكات والأجهزة والخدمات", "المسارات الفعلية للكابلات فقط", "أماكن الأثاث", "ألوان الغرف"], 0, "المخطط المنطقي يعرض الاتصال والتقسيمات والخدمات."], ["ما فائدة DNS داخلي في الشركة؟", ["حل أسماء الخوادم والأجهزة والخدمات الداخلية", "زيادة طاقة السويتش", "تشفير الكابلات", "تحديد موقع نقطة الوصول"], 0, "DNS الداخلي يسهل الوصول إلى الموارد بأسمائها."], ["ما وظيفة NTP في بيئة الشركة؟", ["مزامنة الوقت بين الأجهزة", "توزيع عناوين MAC", "توجيه VLANs", "تحويل HTTP إلى HTTPS"], 0, "NTP يساعد على توحيد الوقت والسجلات."], ["لماذا نحتاج إلى خطة نسخ احتياطي؟", ["استعادة البيانات والخدمات عند الفقد أو العطل", "زيادة سرعة Wi-Fi", "منع كل رسائل البريد", "إلغاء صلاحيات الوصول"], 0, "النسخ الاحتياطي جزء من استمرارية الأعمال."], ["ما فائدة وجود خادم طباعة؟", ["إدارة مشاركة الطابعات ومهام الطباعة", "إدارة توجيه الإنترنت", "حل عناوين IPv6", "تشفير حركة الشبكة"], 0, "Print Server يدير طوابير الطباعة والوصول."]]}, {"title": "Monitoring & Documentation", "icon": "📊", "phase": "التصميم والإدارة", "questions": [["ما الهدف من Network Monitoring؟", ["متابعة صحة الشبكة وأدائها واكتشاف المشكلات", "تغيير أسماء المستخدمين", "إلغاء التوثيق", "زيادة عدد VLANs"], 0, "المراقبة تكشف التوقف والتدهور قبل تفاقم أثره."], ["أي مقياس يعبر عن التأخير؟", ["Latency", "Throughput", "Availability", "SSID"], 0, "Latency يقيس الزمن اللازم لوصول البيانات."], ["ما المقصود بـPacket Loss؟", ["فقد بعض الحزم أثناء النقل", "زيادة عدد المنافذ", "تغيير عنوان MAC", "تشفير الاتصال"], 0, "فقد الحزم قد يؤدي إلى بطء أو تقطع في التطبيقات."], ["ما فائدة Syslog؟", ["تجميع رسائل وسجلات الأجهزة", "توزيع عناوين IP", "حل أسماء النطاقات", "تشفير Wi-Fi"], 0, "Syslog معيار شائع لإرسال وتسجيل رسائل الأنظمة والأجهزة."], ["ما فائدة SNMP؟", ["مراقبة وإدارة معلومات الأجهزة الشبكية", "نقل صفحات الويب", "تخصيص عناوين MAC", "تشفير البريد"], 0, "SNMP يتيح جمع معلومات الحالة والأداء من الأجهزة."], ["ما الذي يجب أن يحتويه IP Addressing Plan؟", ["الشبكة والقناع والبوابة وDHCP/VLAN والاستخدام", "أسماء الموظفين وكلمات مرورهم", "نوع شاشة كل مستخدم", "سجل التصفح الشخصي"], 0, "خطة العنونة توثق توزيع الشبكات والعناوين والبوابات."], ["ما المقصود بـLatency؟", ["زمن انتقال البيانات من مصدر إلى وجهة", "عدد الأجهزة المتصلة", "حجم حزمة Ethernet", "عدد منافذ السويتش"], 0, "Latency يقيس التأخير."], ["ما المقصود بـPacket Loss؟", ["عدم وصول بعض الحزم إلى وجهتها", "تغير عنوان MAC", "زيادة عدد VLANs", "تحديث DNS"], 0, "Packet Loss هو فقد الحزم أثناء النقل."], ["ما وظيفة Syslog؟", ["تجميع رسائل السجل والأحداث", "توزيع IP", "إنشاء VLAN", "تشفير Wi-Fi"], 0, "Syslog يجمع رسائل الأحداث من الأنظمة والأجهزة."], ["ما وظيفة SNMP؟", ["مراقبة وإدارة أجهزة الشبكة عبر بياناتها", "نقل صفحات الويب", "توزيع أسماء النطاقات", "تشفير ملفات المستخدمين"], 0, "SNMP يستخدم للاستعلام عن بيانات أجهزة الشبكة وإدارتها."], ["ما الذي يجب أن يتضمنه IP Addressing Plan؟", ["الشبكة والبادئة والبوابة والعناوين المحجوزة", "ألوان الكابلات", "كلمات مرور المستخدمين", "أسماء التطبيقات فقط"], 0, "الخطة توثق توزيع العناوين ومعلومات الشبكات."], ["ما فائدة Performance Baseline؟", ["توفير مرجع للأداء الطبيعي", "تغيير إعدادات الأجهزة", "حذف التنبيهات", "إلغاء التوثيق"], 0, "خط الأساس يساعد على اكتشاف التغيرات."], ["ما المقصود بـJitter؟", ["تفاوت زمن وصول الحزم", "عدد الحزم الكلي", "عنوان جهاز الشبكة", "سرعة منفذ Ethernet"], 0, "Jitter يقيس اختلاف التأخير بين الحزم."], ["لماذا تُستخدم Alerts في نظام المراقبة؟", ["تنبيه المسؤول عند تجاوز عتبة أو حدوث خلل", "إعادة تسمية الأجهزة", "توزيع عناوين MAC", "إيقاف Syslog"], 0, "التنبيهات تسرع اكتشاف المشكلات."], ["ما فائدة توثيق إصدارات Firmware؟", ["معرفة حالة التحديث والتوافق والصيانة", "زيادة عرض النطاق", "تغيير عناوين IP", "منع النسخ الاحتياطي"], 0, "توثيق الإصدارات يساعد في إدارة التحديثات والأمان."]]}, {"title": "Secure Network Design", "icon": "🔐", "phase": "التصميم والإدارة", "questions": [["ما المبدأ الأساسي في تصميم شبكة آمنة؟", ["تقليل الوصول وتقسيم الشبكة وتطبيق أقل صلاحية", "فتح كل المنافذ", "استخدام شبكة واحدة لكل شيء", "مشاركة حساب المدير"], 0, "التصميم الآمن يعتمد على العزل والتحكم وتقليل الصلاحيات."], ["ما المقصود بـNetwork Segmentation؟", ["تقسيم الشبكة إلى مناطق ذات سياسات وصول مختلفة", "زيادة طول الكابل", "تغيير DNS إلى DHCP", "ضغط الحزم"], 0, "التقسيم يحد من الحركة غير الضرورية بين أجزاء الشبكة."], ["ما وظيفة VPN؟", ["إنشاء اتصال منطقي محمي عبر شبكة غير موثوقة", "توزيع MAC", "استبدال Firewall", "إدارة الطابعات"], 0, "VPN ينشئ نفقاً محمياً بين الأطراف وفق التقنية المستخدمة."], ["ما الفرق العام بين IDS وIPS؟", ["IDS يكتشف وينبه، وIPS يمكنه منع المرور", "IDS يوزع IP وIPS يحل DNS", "لا فرق", "كلاهما سويتش"], 0, "IDS يراقب وينبه؛ IPS يكون ضمن مسار المرور ويمكنه اتخاذ إجراء منع."], ["لماذا يجب تأمين إدارة أجهزة الشبكة؟", ["لمنع التغيير غير المصرح به على الإعدادات", "لزيادة عدد المستخدمين", "لتعطيل السجلات", "لإخفاء عناوين IP"], 0, "إدارة آمنة تعني حسابات مخصصة ومصادقة قوية وبروتوكولات آمنة وتقييد الوصول."], ["ما فائدة تحديث Firmware للأجهزة؟", ["معالجة ثغرات وتحسين الاستقرار عند اتباع إجراءات التحديث الآمنة", "زيادة عدد منافذ Ethernet", "تغيير عنوان MAC", "إلغاء الحاجة للنسخ الاحتياطي"], 0, "التحديثات قد تسد ثغرات وتحسن الاعتمادية، ويجب اختبارها وتخطيطها."], ["ما المقصود بـDefense in Depth؟", ["استخدام طبقات متعددة من وسائل الحماية", "الاعتماد على جدار حماية واحد فقط", "إلغاء المصادقة", "السماح بكل الاتصالات"], 0, "الدفاع متعدد الطبقات يقلل الاعتماد على وسيلة واحدة."], ["ما فائدة Network Segmentation أمنياً؟", ["تقليل نطاق الوصول والحركة الجانبية", "زيادة Broadcast بين الأقسام", "إلغاء سياسات الوصول", "جعل الشبكة مفتوحة"], 0, "التقسيم يحد من انتقال الحركة غير الضرورية."], ["ما وظيفة VPN؟", ["إنشاء قناة اتصال محمية عبر شبكة غير موثوقة", "توزيع عناوين MAC", "إدارة الطباعة", "زيادة مدى Wi-Fi"], 0, "VPN ينشئ اتصالاً محمياً وفق إعداداته."], ["ما الفرق العام بين IDS وIPS؟", ["IDS يكتشف وينبه، وIPS يمكنه منع الحركة", "IDS يوزع IP وIPS يحل DNS", "كلاهما خادم ملفات", "IPS لا يراقب المرور"], 0, "IDS يركز على الكشف، وIPS يمكنه اتخاذ إجراء وقائي."], ["لماذا نؤمن واجهات إدارة الراوتر والسويتش؟", ["لمنع الوصول غير المصرح إلى إعدادات الشبكة", "لزيادة عدد المنافذ", "لتغيير عنوان Broadcast", "لتحسين دقة الشاشة"], 0, "واجهات الإدارة تمنح تحكماً حساساً في البنية التحتية."], ["ما فائدة MFA لحسابات الإدارة؟", ["إضافة عامل تحقق آخر بجانب كلمة المرور", "استبدال التحديثات", "تغيير عنوان IP", "إلغاء تسجيل الدخول"], 0, "MFA يصعب الاستيلاء على الحساب عند تسرب كلمة المرور."], ["لماذا نستخدم SSH بدلاً من Telnet للإدارة؟", ["لأن SSH يوفر اتصالاً مشفراً", "لأن Telnet أسرع دائماً", "لأن SSH يوزع DHCP", "لأن Telnet لا يستخدم TCP"], 0, "SSH يحمي بيانات جلسة الإدارة بالتشفير."], ["ما فائدة تحديث Firmware؟", ["معالجة ثغرات وتحسين الاستقرار", "زيادة عدد منافذ الجهاز مادياً", "إلغاء الحاجة إلى كلمات المرور", "تغيير IPv4 إلى MAC"], 0, "التحديثات قد تسد ثغرات وتحسن الاعتمادية."], ["ما المقصود بـLeast Privilege في إدارة الشبكة؟", ["منح كل حساب أقل صلاحية يحتاجها", "منح الجميع صلاحية Admin", "استخدام حساب مشترك واحد", "إلغاء مراجعة الحسابات"], 0, "أقل صلاحية تقلل أثر اختراق الحساب أو الخطأ."]]}, {"title": "المشروع العملي النهائي", "icon": "🏆", "phase": "التطبيق النهائي", "questions": [["ما أول مخرج أساسي في مشروع تصميم شبكة شركة؟", ["مخطط الشبكة وخطة العنونة", "كلمة مرور موحدة", "تقرير ألوان الأجهزة", "قائمة ألعاب"], 0, "المخطط وخطة العنونة يحددان البنية قبل التنفيذ."], ["لماذا ننشئ VLAN لكل قسم عند الحاجة؟", ["لعزل وتنظيم حركة الأقسام", "لزيادة حجم القرص", "لإلغاء التوجيه", "لجعل كل الأجهزة بنفس IP"], 0, "VLANs تساعد في الفصل المنطقي وتطبيق السياسات."], ["ما المطلوب لتمكين الاتصال بين VLANs؟", ["Inter-VLAN Routing", "DNS فقط", "ARP فقط", "Access Point فقط"], 0, "يجب توفير توجيه Layer 3 بين الشبكات الافتراضية."], ["كيف نتحقق من عمل DHCP؟", ["نتأكد أن الأجهزة تحصل على الإعدادات المتوقعة", "نغير أسماء الملفات", "نوقف DNS", "نحذف جدول MAC"], 0, "اختبر عنوان IP والقناع والبوابة وDNS على عميل."], ["ما اختبار مناسب للتحقق من الوصول إلى بوابة VLAN؟", ["ping للبوابة", "فتح محرر نصوص", "عرض الصور", "تغيير SSID"], 0, "ping يساعد على التأكد من الوصول إلى عنوان البوابة إذا كان ICMP مسموحاً."], ["ما الذي يجب تضمينه في التقرير النهائي؟", ["التصميم والإعدادات والاختبارات والمشكلات والحلول", "النتيجة فقط دون شرح", "كلمات مرور حقيقية", "بيانات شخصية غير لازمة"], 0, "التقرير يوثق التصميم والتنفيذ والتحقق والملاحظات."], ["ما أول مخرج في مشروع تصميم شبكة؟", ["مخطط ومتطلبات وخطة عناوين واضحة", "قائمة ألعاب", "خلفية العرض", "اسم شبكة Wi-Fi فقط"], 0, "يبدأ المشروع بتحديد المتطلبات والتصميم وخطة العنونة."], ["لماذا ننشئ VLAN لكل قسم عند الحاجة؟", ["للعزل والتنظيم وتطبيق سياسات مختلفة", "لزيادة طول الكابل", "لإلغاء الراوتر", "لتغيير عناوين MAC"], 0, "VLANs تساعد على تقسيم الأقسام وتطبيق السياسات."], ["ما المطلوب لتمكين الاتصال بين VLANs؟", ["جهاز أو واجهة Layer 3 مع إعداد التوجيه", "DNS فقط", "ARP Cache فقط", "Access Point فقط"], 0, "الاتصال بين الشبكات يحتاج توجيهاً على الطبقة الثالثة."], ["كيف نتحقق من عمل DHCP؟", ["فحص العنوان والقناع والبوابة وDNS المستلمة", "تغيير اسم الجهاز", "فحص شاشة العرض", "فتح ملف نصي"], 0, "هذه الإعدادات توضح نجاح الحصول على DHCP Lease."], ["ما اختبار مناسب للوصول إلى بوابة VLAN؟", ["Ping إلى عنوان البوابة", "فتح ملف PDF", "تغيير SSID", "عرض MAC Table فقط"], 0, "Ping يساعد في اختبار الوصول إلى البوابة إذا كان ICMP مسموحاً."], ["ما الذي يجب أن يتضمنه التقرير النهائي؟", ["المخطط والإعدادات والاختبارات والنتائج والمشكلات", "صور دون وصف", "أسماء الأجهزة فقط", "النتيجة دون خطوات"], 0, "التقرير الجيد يوثق التصميم والتنفيذ والتحقق."], ["ما الذي يجب اختباره بعد تطبيق ACL؟", ["الحركة المسموحة والممنوعة حسب السياسة", "سرعة الطباعة فقط", "إعدادات الشاشة", "اسم المستخدم المحلي"], 0, "يجب التأكد من السماح والمنع كما هو مطلوب."], ["ما الذي تفحصه عند حصول جهاز على IP من نطاق خاطئ؟", ["VLAN وDHCP Scope ووصلة السويتش", "إعدادات المتصفح فقط", "حجم القرص", "اسم الطابعة"], 0, "النطاق الخاطئ قد ينتج عن VLAN أو Scope غير صحيح."], ["ما معيار نجاح المشروع عملياً؟", ["اتصال موثق يحقق المتطلبات مع ضوابط أمنية", "عدد الأوامر فقط", "عدد الأجهزة الأكبر", "ألوان المخطط"], 0, "نجاح المشروع يقاس بتحقيق المتطلبات والأمان وإثبات الاختبارات."]]}];
+                                        const PHASES = ["الأساسيات", "العنونة والتوجيه", "الشبكات المحلية", "خدمات الشبكة", "بروتوكولات الاتصال", "أمن الشبكات", "التشغيل والتحليل", "التصميم والإدارة", "التطبيق النهائي"];
+                                        const PHASE_MAP = {"الأساسيات": "🌱 المرحلة الأولى — الأساسيات", "العنونة والتوجيه": "🧭 المرحلة الثانية — العنونة والتوجيه", "الشبكات المحلية": "🔀 المرحلة الثالثة — الشبكات المحلية", "خدمات الشبكة": "📡 المرحلة الرابعة — خدمات الشبكة", "بروتوكولات الاتصال": "🚦 المرحلة الخامسة — بروتوكولات الاتصال", "أمن الشبكات": "🛡️ المرحلة السادسة — أمن الشبكات", "التشغيل والتحليل": "🧰 المرحلة السابعة — التشغيل والتحليل", "التصميم والإدارة": "🏢 المرحلة الثامنة — التصميم والإدارة", "التطبيق النهائي": "🏆 المرحلة التاسعة — التطبيق النهائي"};
+                                        const KEY = "sunshine_network_training_v2"; let state = {student: null, progress: {}}; let current = {unit: 0, index: 0, answers: []};
+                                        try {const saved = JSON.parse(localStorage.getItem(KEY) || "{}"); state = {...state, ...saved};} catch (e) { }
+                                        const $ = id => document.getElementById(id); function save() {try {localStorage.setItem(KEY, JSON.stringify(state));} catch (e) { } }
+                                        function show(id) {document.querySelectorAll(".screen").forEach(x => x.classList.remove("on")); $(id).classList.add("on"); $("homeBtn").hidden = id === "register" || id === "home"; $("studentChip").hidden = !state.student || id === "register"; if (state.student) $("studentChip").textContent = "👤 " + state.student.name; window.scrollTo(0, 0);}
+                                        function start() {const name = $("name").value.trim(), age = +$("age").value; if (name.length < 2) {alert("اكتب اسم الطالب بشكل صحيح."); return } if (!age || age < 6 || age > 99) {alert("اكتب عمراً صحيحاً."); return } state.student = {name, age}; save(); renderHome(); show("home")}
+                                        $("start").onclick = start; $("name").addEventListener("keydown", e => {if (e.key === "Enter") start()}); $("age").addEventListener("keydown", e => {if (e.key === "Enter") start()});
+                                        function renderHome() {const done = Object.keys(state.progress).length; $("welcome").textContent = "أهلاً " + state.student.name + "! — لوحة التدريب"; $("done").textContent = done + " / " + DATA.length; let out = "", last = ""; DATA.forEach((u, i) => {if (u.phase !== last) {if (last) out += "</div>"; last = u.phase; out += `<div class="phase"><span>${PHASE_MAP[last] || last}</span><i></i></div><div class="grid">`} const p = state.progress[i]; let badge = p ? `<span class="badge done">أفضل نتيجة ${p.best}/15</span>` : `<span class="badge">لم تبدأ</span>`; out += `<article class="card lesson" data-i="${i}"><span class="num">${String(i + 1).padStart(2, "0")}</span><div class="ic">${u.icon}</div><h3>المحاضرة ${i + 1}: ${u.title}</h3><p>${u.phase}</p><div class="foot"><span>❓ ${u.questions.length} أسئلة</span>${badge}</div></article>`}); out += "</div>"; $("lessons").innerHTML = out; document.querySelectorAll(".lesson").forEach(el => el.onclick = () => begin(+el.dataset.i))}
+                                        function begin(i) {current = {unit: i, index: 0, answers: Array(DATA[i].questions.length).fill(null)}; $("qtitle").textContent = DATA[i].icon + " المحاضرة " + (i + 1) + ": " + DATA[i].title; show("quiz"); renderQuestion()}
+                                        function renderQuestion() {const u = DATA[current.unit], q = u.questions[current.index]; $("qnum").textContent = current.index + 1; $("answered").textContent = current.answers.filter(x => x !== null).length; $("fill").style.width = (current.index / u.questions.length * 100) + "%"; $("tag").textContent = "سؤال " + (current.index + 1) + " • درجة واحدة"; $("question").textContent = q[0]; $("options").innerHTML = q[1].map((v, j) => `<button class="opt ${current.answers[current.index] === j ? "sel" : ""}" data-j="${j}"><span class="ltr">${["أ", "ب", "ج", "د"][j]}</span><span>${v}</span></button>`).join(""); document.querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.j)); $("next").disabled = current.answers[current.index] === null; $("next").textContent = current.index === u.questions.length - 1 ? "🏁 إنهاء الاختبار" : "السؤال التالي ←"}
+                                        function pick(j) {current.answers[current.index] = j; document.querySelectorAll(".opt").forEach((b, k) => b.classList.toggle("sel", k === j)); $("next").disabled = false; $("answered").textContent = current.answers.filter(x => x !== null).length}
+                                        $("next").onclick = () => {if (current.answers[current.index] === null) return; if (current.index === DATA[current.unit].questions.length - 1) finish(); else {current.index++; renderQuestion()} }
+                                        function finish() {const u = DATA[current.unit]; let score = 0; u.questions.forEach((q, i) => {if (current.answers[i] === q[2]) score++}); const old = state.progress[current.unit] || {best: 0, attempts: 0}; state.progress[current.unit] = {best: Math.max(old.best, score), last: score, attempts: old.attempts + 1}; save(); $("rtitle").textContent = u.icon + " المحاضرة " + (current.unit + 1) + ": " + u.title; $("score").textContent = score + " / " + u.questions.length; $("grade").textContent = score === 15 ? "🏆 ممتاز!" : score >= 11 ? "🌟 أداء جيد — استمر!" : "💪 راجع التفسيرات وحاول مرة أخرى"; $("right").textContent = "✅ صحيح: " + score; $("incorrect").textContent = "❌ غير صحيح: " + (u.questions.length - score); $("percent").textContent = "📊 " + Math.round(score / u.questions.length * 100) + "%"; $("nextLesson").hidden = current.unit === DATA.length - 1; $("review").innerHTML = u.questions.map((q, i) => {const ok = current.answers[i] === q[2]; return `<article class="card rev ${ok ? "" : "wrong"}"><b>السؤال ${i + 1}: ${q[0]}</b><p style="margin-top:8px">${ok ? '<span class="correct">إجابتك صحيحة</span>' : '<span class="wrongtxt">إجابتك غير صحيحة</span>'} — الإجابة الصحيحة: <b>${q[1][q[2]]}</b></p><div class="why">💡 ${q[3]}</div></article>`}).join(""); show("result")}
+                                        $("retry").onclick = () => begin(current.unit); $("back").onclick = () => {renderHome(); show("home")}; $("nextLesson").onclick = () => begin(current.unit + 1); $("homeBtn").onclick = () => {renderHome(); show("home")}; $("change").onclick = () => {state.student = null; save(); $("name").value = ""; $("age").value = ""; show("register")}; $("exit").onclick = () => {if (confirm("الخروج من الاختبار؟ لن تُحفظ إجابات المحاولة الحالية.")) {renderHome(); show("home")} };
+                                        document.addEventListener("keydown", e => {if (!$("quiz").classList.contains("on")) return; if (["1", "2", "3", "4"].includes(e.key)) pick(+e.key - 1); if (e.key === "Enter" && !$("next").disabled) $("next").click()});
+                                        if (state.student) {renderHome(); show("home")}
+                    </script>
+</body>
+
+</html>
